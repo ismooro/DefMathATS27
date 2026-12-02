@@ -1,0 +1,829 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Démonstrations et définitions</title>
+<style>
+:root{--bg:#f7f8fc;--gr:#dfe4f2;--fg:#1a2347;--mu:#5d6585;--cd:#fff;--bd:#cfd6ea;--ac:#2447b8;--rg:#c23b45;--ok:#1c7a50;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#14172a;--gr:#20254a;--fg:#e6e9f7;--mu:#9aa3c8;--cd:#1c2038;--bd:#323a68;--ac:#8fb0ff;--rg:#ff8a93;--ok:#66d19e;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#14172a;--gr:#20254a;--fg:#e6e9f7;--mu:#9aa3c8;--cd:#1c2038;--bd:#323a68;--ac:#8fb0ff;--rg:#ff8a93;--ok:#66d19e;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background-color:var(--bg);background-image:linear-gradient(var(--gr) 1px,transparent 1px),linear-gradient(90deg,var(--gr) 1px,transparent 1px);background-size:28px 28px;color:var(--fg);font:17px/1.7 Georgia,'Times New Roman',serif}
+main{max-width:700px;margin:0 auto;padding:16px}
+@media (pointer:coarse){main{padding-top:100px}}
+h1{font-size:1.5rem;margin:8px 0 12px;letter-spacing:-.01em}
+h2{font-size:1.05rem;margin:22px 0 6px;color:var(--mu);font-weight:600}
+nav,.bs{display:flex;gap:8px;flex-wrap:wrap}
+.bs{margin-top:10px}
+.c{background:var(--cd);border:1px solid var(--bd);border-radius:10px;padding:14px 16px;margin:12px 0}
+.bg{display:inline-block;font:600 .78rem system-ui,sans-serif;padding:2px 9px;border-radius:99px;border:1px solid var(--ac);color:var(--ac);margin-right:6px}
+.q{font-size:1.1rem;margin:8px 0}
+.ans{white-space:pre-wrap;overflow-wrap:anywhere;overflow-x:auto;margin:10px 0;padding:10px 12px 10px 14px;border-left:3px solid var(--rg);background:var(--bg);border-radius:0 6px 6px 0}
+button{font:500 .92rem system-ui,sans-serif;padding:8px 12px;border:1px solid var(--bd);background:var(--cd);color:var(--fg);border-radius:8px;cursor:pointer}
+button:focus-visible,summary:focus-visible,textarea:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
+button.on{background:var(--ac);border-color:var(--ac);color:var(--bg)}
+button.v{background:var(--ok);border-color:var(--ok);color:var(--bg);margin-left:auto}
+.ok{color:var(--ok);font:600 .9rem system-ui,sans-serif}
+.wa{color:var(--rg);font:.9rem system-ui,sans-serif}
+.mu{color:var(--mu);font:.85rem system-ui,sans-serif}
+summary{cursor:pointer}
+#sq{width:100%;box-sizing:border-box;font:1rem system-ui,sans-serif;padding:10px 12px;margin:4px 0 8px;border:1px solid var(--bd);border-radius:8px;background:var(--cd);color:var(--fg)}
+#sq:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
+textarea{width:100%;box-sizing:border-box;margin-top:10px;font:13px ui-monospace,monospace;background:var(--bg);color:var(--fg);border:1px solid var(--bd);border-radius:8px;padding:8px}
+</style></head><body>
+<main><h1>Démonstrations et définitions</h1>
+<nav><button data-a="t" data-i="t">Aujourd’hui</button><button data-a="t" data-i="l">Répertoire</button><button data-a="t" data-i="p">Progression</button></nav>
+<div id="app" class="mu">Chargement des formules…</div></main>
+<script>
+const D=[],add=(ch,s)=>s.split(/^@/m).slice(1).forEach(b=>{const[h,a,n]=b.split('¦').map(x=>x.trim()),m=h.match(/^(\w+)\|(\w)\|([\s\S]*)$/);D.push({id:m[1],ch,t:m[2],q:m[3],a,n})});
+const C2='Chapitre 2 : complexes';
+add(C2,String.raw`
+@2d1|d|Définition 2.1 : qu’est-ce qu’un nombre complexe ? Qu’appelle-t-on forme algébrique ?¦Un nombre complexe $z$ est un couple $(a, b) \in \R^2$ que l’on notera $z = a + ib$ avec $i^2 = -1$. Cette forme est appelée forme algébrique.
+@2d2|d|Définition 2.2 : partie réelle et partie imaginaire d’un nombre complexe.¦Soit $z = a + ib$ un nombre complexe avec $a, b \in \R$
+• Sa partie réelle est le réel $a$ et on la note $\Re(z) = a$ ;
+• Sa partie imaginaire est le réel $b$ et on la note $\Im(z) = b$.
+• L’écriture $z = \Re(z) + i\Im(z)$ est unique. En particulier deux nombres complexes sont égaux si et seulement si leurs parties réelles et imaginaires sont égales.
+@2d13|d|Définition 2.13 : conjugué d’un nombre complexe.¦Soit $z = a + ib$ un nombre complexe, avec $(a, b) \in \R^2$. On appelle conjugué de $z$, et on note $\overline{z}$ le nombre $\overline{z} = a - ib$.
+@2d17|d|Définition 2.17 : module d’un nombre complexe.¦Le module d’un nombre complexe $z = a + ib$ est le réel positif $|z| = \sqrt{z\overline{z}} = \sqrt{a^2 + b^2}$.
+@2d23|d|Définition 2.23 : le groupe $\mathbb{U}$ des nombres complexes de module 1.¦Le groupe des nombres complexes de module 1 est noté $\mathbb{U}$ :
+$\mathbb{U} = \{z \in \C \text{ tel que } |z| = 1\}$ $= \{\cos(\theta) + i\sin(\theta) : \theta \in \R\}$
+@2d26|d|Définition 2.26 : que note-t-on $e^{i\theta}$ ?¦Pour tout $\theta \in \R$ on note $e^{i\theta} = \cos(\theta) + i\sin(\theta)$.
+@2d31|d|Définition 2.31 : argument d’un nombre complexe non nul.¦Soit $z \in \C^*$ un nombre complexe non nul. On appelle argument de $z$ noté $\arg(z)$ tout nombre réel $\theta$ tel que $\dfrac{z}{|z|} = e^{i\theta}$.
+L’argument n’est pas unique, mais défini à un multiple entier de $2\pi$ près : on note $\arg(z) = \theta \pmod{2\pi}$ ou $\arg(z) = \theta\ [2\pi]$.
+@2d32|d|Définition 2.32 : forme exponentielle (ou trigonométrique) d’un nombre complexe non nul.¦Ainsi, tout complexe $z$ non nul s’écrit sous la forme suivante, dite forme exponentielle ou forme trigonométrique :
+$z = re^{i\theta}$ $= r(\cos(\theta) + i\sin(\theta))$ avec $r = |z|$ et $\theta = \arg(z) \pmod{2\pi}$
+@2d39|d|Définition 2.39 : racines $n$-ièmes d’un nombre complexe.¦Soient $u$ un nombre complexe non nul, et $n$ un entier naturel non nul. On appelle racines $n$-ièmes de $u$ toutes les solutions de l’équation $z^n = u$ d’inconnue $z$.
+@2p6|p|Théorème 2.6 : démontrer que si $z = a + ib \neq 0$, il existe un unique $z' \in \C$ tel que $zz' = 1$, et que $z' = \dfrac{a - ib}{a^2 + b^2}$.¦Soit $z = a + ib \in \C \setminus \{0\}$. On a donc $a \neq 0$ ou $b \neq 0$.
+On cherche $z' = a' + ib'$ tel que $zz' = 1$. Autrement dit, on cherche $a'$ et $b'$ tels que $(a + ib)(a' + ib') = 1$.
+En développant et identifiant les parties réelles et imaginaires on obtient le résultat souhaité car $a^2 + b^2 \neq 0$.
+@2p8|p|Proposition 2.8 : démontrer que $z_1^2 + z_2^2 = (z_1 - iz_2)(z_1 + iz_2)$ pour tous $z_1, z_2 \in \C$.¦Seule la dernière est nouvelle. On a pour $z_1, z_2 \in \C$
+$z_1^2 + z_2^2$ $= z_1^2 - (iz_2)^2$ $= (z_1 - iz_2)(z_1 + iz_2)$.
+On peut aussi développer en partant de la droite.
+@2p21|p|Proposition 2.21 : démontrer l’inégalité triangulaire $|z + z'| \le |z| + |z'|$ pour tous $z, z' \in \C$.¦Deux remarques utiles sont nécessaires pour commencer. Soit $z = a + ib \in \C$ avec $a, b \in \R$ :
+• $|\Re(z)| \le |z|$ (et aussi $|\Im(z)| \le |z|$). Cela vient du fait que $|a| \le \sqrt{a^2 + b^2}$.
+• $z + \overline{z} = 2\Re(z)$ et $z - \overline{z} = 2i\Im(z)$.
+Pour la preuve on calcule $|z + z'|^2$ :
+$|z + z'|^2 = (z + z')\overline{(z + z')}$
+$= z\overline{z} + z'\overline{z'} + z\overline{z'} + z'\overline{z}$
+$= |z|^2 + |z'|^2 + 2\Re(z'\overline{z})$
+$\le |z|^2 + |z'|^2 + 2|z'\overline{z}|$
+$\le |z|^2 + |z'|^2 + 2|zz'|$
+$\le (|z| + |z'|)^2$
+@2p25|p|Lemme 2.25 : démontrer que $\varphi(\theta_1 + \theta_2) = \varphi(\theta_1)\varphi(\theta_2)$, où $\varphi(\theta) = \cos(\theta) + i\sin(\theta)$.¦Soient $\theta_1$ et $\theta_2$ deux nombres réels.
+On calcule alors d’une part
+$\varphi(\theta_1 + \theta_2) = \cos(\theta_1 + \theta_2) + i\sin(\theta_1 + \theta_2)$
+$= (\cos(\theta_1)\cos(\theta_2) - \sin(\theta_1)\sin(\theta_2)) + i(\sin(\theta_1)\cos(\theta_2) + \sin(\theta_2)\cos(\theta_1))$
+et d’autre part :
+$\varphi(\theta_1)\varphi(\theta_2) = (\cos(\theta_1) + i\sin(\theta_1))(\cos(\theta_2) + i\sin(\theta_2))$
+$= (\cos(\theta_1)\cos(\theta_2) - \sin(\theta_1)\sin(\theta_2)) + i(\sin(\theta_1)\cos(\theta_2) + \sin(\theta_2)\cos(\theta_1))$
+@2p43|p|Proposition 2.43 : soit $n \in \N^*$ et $\omega$ une racine $n$-ième de l’unité différente de $1$. Démontrer que $1 + \omega + \omega^2 + \cdots + \omega^{n-1} = 0$.¦Soit $n \in \N^*$ et $\omega$ une racine $n$-ième de l’unité. Comme $\omega \neq 1$, on calcule
+$\displaystyle\sum_{k=0}^{n-1} \omega^k$ $= \dfrac{1 - \omega^n}{1 - \omega}$ $= \dfrac{0}{1 - \omega}$ $= 0$
+`);
+add(C2,String.raw`
+@2d3|d|Définition 2.3 : opérations sur les nombres complexes (addition, multiplication, opposé, multiplication par un réel).¦Soient $z = a + ib$ et $z' = a' + ib'$ deux nombres complexes, alors on définit les opérations suivantes :
+• addition : $(a + ib) + (a' + ib') = (a + a') + i(b + b')$
+• multiplication : $(a + ib) \times (a' + ib') = (aa' - bb') + i(ab' + ba')$. Cela revient à développer en suivant les règles de la multiplication usuelle avec la convention suivante : $i^2 = -1$
+• L’opposé de $z = a + ib$ est $-z = (-a) + i(-b) = -a - ib$.
+• La multiplication par un scalaire $\lambda \in \R$ : $\lambda \cdot z = (\lambda a) + i(\lambda b)$.
+@2d11|d|Définition 2.11 : représentation géométrique, affixe d’un point et d’un vecteur, plan complexe.¦On munit le plan d’un repère orthonormé direct $(O ; \vec{u} ; \vec{v})$. À tout point $M(x ; y)$ du plan $\R^2$, on associe le nombre complexe $z = x + iy$. Le point $M$ est dit d’affixe $z$, ce que l’on note : $M(z)$. Le point $M$ est appelé l’image du nombre complexe $z$.
+De même, à tout vecteur du plan $\vec{w}(a ; b)$, on associe le nombre complexe $z = a + ib$. Le vecteur $\vec{w}$ est alors dit d’affixe $z$, ce que l’on note : $\vec{w}(z)$.
+Lorsque l’on manipule des affixes, on parle de plan complexe.
+@2d24|d|Définition 2.24 : cercle trigonométrique.¦L’ensemble des points du plan dont l’affixe est dans $\mathbb{U}$, est le cercle de centre $O$ et de rayon $1$, appelé cercle trigonométrique.
+@2d42|d|Définition 2.42 : que note-t-on $j$ ?¦On note souvent $j = e^{2i\pi/3}$ de sorte que $\mathbb{U}_3 = \{1, j, j^2\}$.
+@2d50|d|Définition 2.50 : développement et linéarisation d’expressions trigonométriques.¦Le développement, c’est exprimer $\sin n\theta$ ou $\cos n\theta$ en fonction des puissances de $\cos(\theta)$ et $\sin(\theta)$.
+La linéarisation c’est exprimer $\cos^n(\theta)$ ou $\sin^n(\theta)$ en fonction des $\cos(k\theta)$ et $\sin(l\theta)$ pour $k, l$ allant de $0$ à $n$.
+@2p4|p|Proposition 2.4 : démontrer que l’addition des nombres complexes est commutative.¦On utilise la définition de l’addition et les propriétés de l’addition sur $\R$ pour démontrer toutes les propriétés. Par exemple pour la commutativité : soient $z = a + ib$ et $z' = x + iy$ (avec $a, x, b, y$ des réels), alors
+$z + z' = (a + x) + i(b + y)$ et $z' + z = (x + a) + i(y + b)$ $= (a + x) + i(b + y)$ $= z + z'$
+@2p15|p|Proposition 2.15 : démontrer que $z\overline{z} = \Re(z)^2 + \Im(z)^2$ et que $\overline{z_1}\,\overline{z_2} = \overline{z_1 z_2}$.¦Chacune des identités fonctionne sur le même principe : on écrit $z_1$ et $z_2$ sous forme algébrique. On part d’un côté puis on applique la définition du conjugué, enfin on utilise les règles de calculs algébriques pour obtenir l’autre membre de l’identité. Par exemple avec $z_1 = z = a + ib$ on a
+$z\overline{z} = (a + ib)(a - ib)$ $= a^2 + b^2$ $= \Re(z)^2 + \Im(z)^2$.
+De même avec $z_1 = a_1 + ib_1$ et $z_2 = a_2 + ib_2$ on a
+$\overline{z_1}\,\overline{z_2} = (a_1 - ib_1)(a_2 - ib_2)$ $= (a_1a_2 - (-b_1)(-b_2)) + i(a_1(-b_2) + a_2(-b_1))$ $= (a_1a_2 - b_1b_2) - i(a_1b_2 + a_2b_1)$ $= \overline{z_1 z_2}$
+@2p19|p|Proposition 2.19 : démontrer que $|z| = 0 \Leftrightarrow z = 0$ et que $|zz'| = |z||z'|$ pour tous $z, z' \in \C$.¦On utilise la forme algébrique pour la première partie. Soit $z = a + ib$ un nombre complexe. On a
+$|z| = 0 \Leftrightarrow |a + ib|^2 = 0$ $\Leftrightarrow a^2 + b^2 = 0$ $\Leftrightarrow (a = 0 \text{ et } b = 0)$
+Pour la seconde partie on utilise les propriétés du conjugué par exemple pour $z, z' \in \C$
+$|zz'|^2 \overset{\text{déf.}}{=} zz'\overline{zz'}$ $\overset{\text{conjug.}}{=} z\overline{z}z'\overline{z'}$ $= |z|^2|z'|^2$
+d’où le résultat car le module est un réel positif.
+@2p41|p|Proposition 2.41 : soit $n \in \N^*$, $r > 0$ et $\theta \in \R$. Démontrer que $z^n = re^{i\theta}$ admet $n$ solutions distinctes, et en particulier que les racines $n$-ièmes de l’unité sont les $e^{2ik\pi/n}$ pour $k \in \{0, \dots, n-1\}$.¦On montre, en posant $Z = zr^{-1/n}e^{-i\theta/n}$ que l’équation $z^n = re^{i\theta}$ équivaut à résoudre l’équation $Z^n = 1$. On s’intéresse donc uniquement au second cas.
+Soit $z \in \C$. On a les équivalences :
+$z^n = 1 \Leftrightarrow \begin{cases}|z^n| = 1 \\ \arg(z^n) = 0\ [2\pi]\end{cases}$ $\Leftrightarrow \begin{cases}|z|^n = 1^n \\ n\arg(z) = 0\ [2\pi]\end{cases}$ $\Leftrightarrow \begin{cases}|z| = 1 \\ \arg(z) = 0\ \left[\dfrac{2\pi}{n}\right]\end{cases}$ $\Leftrightarrow \begin{cases}|z| = 1 \\ \arg(z) = \dfrac{2k\pi}{n} \text{ pour } k \in \mathbb{Z}\end{cases}$
+Les solutions sont donc de la forme $z = e^{2ik\pi/n}$ où $k \in \mathbb{Z}$. Par $2\pi$-périodicité de $\theta \mapsto e^{i\theta}$, deux solutions sont égales : $e^{2ik_1\pi/n} = e^{2ik_2\pi/n}$ si et seulement si $e^{2i(k_1 - k_2)\pi/n} = 1$, ce qui signifie que $k_1 - k_2$ est un multiple de $n$.
+Il y a donc $n$ solutions distinctes, par exemple obtenues pour $k \in \{0, \dots, n-1\}$.
+@2p45|p|Théorème 2.45 : soit $az^2 + bz + c = 0$ avec $a, b, c \in \C$ et $a \neq 0$, $\Delta = b^2 - 4ac$ et $\delta \in \C$ une racine carrée de $\Delta$. Démontrer que les solutions sont $z_1 = \dfrac{-b + \delta}{2a}$ et $z_2 = \dfrac{-b - \delta}{2a}$.¦On écrit la mise sous forme canonique comme dans $\R$ :
+$az^2 + bz + c = a\left(z^2 + \dfrac{b}{a}z + \dfrac{c}{a}\right)$ $= a\left(\left(z + \dfrac{b}{2a}\right)^2 - \dfrac{b^2}{4a^2} + \dfrac{c}{a}\right)$
+$= a\left(\left(z + \dfrac{b}{2a}\right)^2 - \dfrac{\Delta}{4a^2}\right)$ $= a\left(\left(z + \dfrac{b}{2a}\right)^2 - \dfrac{\delta^2}{4a^2}\right)$
+$= a\left(\left(z + \dfrac{b}{2a}\right) - \dfrac{\delta}{2a}\right)\left(\left(z + \dfrac{b}{2a}\right) + \dfrac{\delta}{2a}\right)$
+$= a\left(z - \dfrac{-b + \delta}{2a}\right)\left(z - \dfrac{-b - \delta}{2a}\right)$ $= a(z - z_1)(z - z_2)$
+Donc le produit s’annule si et seulement si $z = z_1$ ou $z = z_2$.
+`);
+const C3='Chapitre 3 : géométrie';
+add(C3,String.raw`
+@3d5|d|Définition 3.5 : vecteurs colinéaires.¦Deux vecteurs du plan $\vec{u}$ et $\vec{v}$ sont colinéaires si et seulement s’il existe un réel $k$ tel que $\vec{u} = k\vec{v}$ ou $\vec{v} = k\vec{u}$.
+@3d6|d|Définition 3.6 : produit scalaire canonique sur $\R^2$.¦Soit $\vec{u} = \begin{pmatrix} x \\ y \end{pmatrix}$, $\vec{v} = \begin{pmatrix} x' \\ y' \end{pmatrix}$ deux vecteurs de l’espace vectoriel $\R^2$. Alors le produit scalaire canonique sur $\R^2$ est $\langle \vec{u} ; \vec{v} \rangle = xx' + yy'$.
+@3d16|d|Définition 3.16 : déterminant de deux vecteurs du plan.¦Soit $(O ; \vec{i} ; \vec{j})$ un repère orthonormé direct. Soient $\vec{u}$ et $\vec{v}$ deux vecteurs non nuls du plan. On appelle déterminant, et on note $\det(\vec{u}, \vec{v})$ $= \begin{vmatrix} x_u & x_v \\ y_u & y_v \end{vmatrix}$ $= \|\vec{u}\| \|\vec{v}\| \sin(\vec{u} ; \vec{v})$.
+@3d18|d|Définition 3.18 : droite vectorielle, droite affine, vecteur directeur, droite $(AB)$.¦Soit $\vec{u}$ un vecteur non nul du plan, et $A$ et $B$ deux points distincts du plan. On appelle :
+• droite vectorielle dirigée par $\vec{u}$ l’ensemble des vecteurs colinéaires à $\vec{u}$ : $D_{\vec{u}} = \{\vec{v} = \lambda\vec{u}, \lambda \in \R\}$.
+• droite (ou droite affine) passant par $A$ et dirigée par $\vec{u}$ l’ensemble des points $M$ tels que $\overrightarrow{AM} = k\vec{u}$ : $\mathcal{D}_{A, \vec{u}} = \{M \text{ du plan}, \exists k \in \R, \overrightarrow{AM} = k\vec{u}\}$ ; $\vec{u}$ est appelé vecteur directeur de la droite
+• droite passant par $A$ et $B$ la droite passant par $A$ et dirigée par $\overrightarrow{AB}$.
+@3d20|d|Définition 3.20 : vecteur normal à un vecteur du plan.¦Soit $\vec{u} = \begin{pmatrix} a \\ b \end{pmatrix}$ un vecteur non nul du plan. On appelle vecteur normal à $\vec{u}$ tout vecteur $\vec{n}$ normal à $\vec{u}$ ($\langle \vec{u} ; \vec{n} \rangle = 0$).
+En particulier $\vec{n} = \begin{pmatrix} b \\ -a \end{pmatrix}$ et $\vec{n}' = \begin{pmatrix} -b \\ a \end{pmatrix}$ sont normaux à $\vec{u}$.
+@3d33|d|Définition 3.33 : système de points pondérés.¦Un système de points pondérés est la donnée de $n$ couples, chacun composé d’un point et d’un réel (appelé masse du point) : $(A_1, p_1) ; \dots ; (A_n, p_n)$ tel que la somme des masses soit non nulle : $p_1 + \dots + p_n \neq 0$.
+@3d35|d|Définition 3.35 : cercle de centre $A$ et de rayon $r$, équation cartésienne.¦Soit $A(x_A, y_A)$ un point du plan. Le cercle $\mathcal{C}_{A, r}$ de centre $A$ et de rayon $r > 0$ est l’ensemble des points du plan à une distance $r$ de $A$ : $\mathcal{C}_{A, r} = \{M \text{ du plan}, AM = r\}$.
+Cela se traduit par l’équation cartésienne : $M(x, y) \in \mathcal{C}_{A, r} \Leftrightarrow (x - x_A)^2 + (y - y_A)^2 - r^2 = 0$
+Cette équation est du type $x^2 + y^2 + ax + by + c = 0$
+@3d50|d|Définition 3.50 : produit vectoriel de deux vecteurs non colinéaires de l’espace.¦Soient $\vec{u}$ et $\vec{v}$ deux vecteurs non colinéaires de l’espace. Le produit vectoriel $\vec{u} \wedge \vec{v}$ est l’unique vecteur de $\R^3$ tel que $\forall \vec{w} \in \R^3$, $\det_{can}(\vec{u}, \vec{v}, \vec{w}) = \langle \vec{u} \wedge \vec{v} ; \vec{w} \rangle$.
+@3d54|d|Définition 3.54 : produit mixte.¦On appelle produit mixte de trois vecteurs $\vec{u}$, $\vec{v}$ et $\vec{w}$ le nombre : $[\vec{u}, \vec{v}, \vec{w}] = \det(\vec{u}, \vec{v}, \vec{w}) = \langle \vec{u} \wedge \vec{v} ; \vec{w} \rangle$.
+@3d57|d|Définition 3.57 : vecteur normal à un plan.¦Un vecteur $\vec{n}$ non nul est un vecteur normal du plan $\mathcal{P}$ si et seulement s’il est orthogonal à tout vecteur formé par deux points de $\mathcal{P}$. Il suffit pour cela qu’il soit orthogonal à deux vecteurs non colinéaires de $\mathcal{P}$.
+@3d64|d|Définition 3.64 : système d’équations cartésiennes d’une droite de l’espace.¦Un système d’équations cartésiennes d’une droite est formé d’équations
+$\begin{cases} ax + by + cz + d = 0 \\ a'x + b'y + c'z + d' = 0 \end{cases}$
+de deux plans non parallèles contenant cette droite.
+@3d70|d|Définition 3.70 : sphère et boules.¦La sphère de centre $A$ et de rayon $r$ est l’ensemble des points $M$ tels que $AM = r$. La boule ouverte (resp. fermée) de centre $A$ et de rayon $r$ est l’ensemble des points $M$ tels que $AM < r$ (resp. $AM \leqslant r$).
+@3p67|p|Proposition 3.67 : soit $\mathcal{D} = \mathcal{D}(A ; \vec{u})$ une droite de l’espace et $M$ un point. Démontrer que $d(\mathcal{D}, M) = \dfrac{\|\overrightarrow{AM} \wedge \vec{u}\|}{\|\vec{u}\|}$.¦On note $H$ le projeté orthogonal de $M$ sur $\mathcal{D}$. Le triangle $AMH$ est rectangle en $H$ et on a : $MH = AM \sin(\vec{u}, \overrightarrow{AM})$. On conclut avec la propriété du produit vectoriel.
+@3p63|p|Proposition 3.63 : soient $\mathcal{P}$ et $\mathcal{P}'$ deux plans de vecteurs normaux $\vec{n}$ et $\vec{n}'$. Démontrer que si $\vec{n} \wedge \vec{n}' \neq \vec{0}$ ils se coupent suivant une droite dirigée par $\vec{n} \wedge \vec{n}'$, et que si $\vec{n} \wedge \vec{n}' = \vec{0}$ ils sont confondus ou d’intersection vide.¦Si $\vec{w} = \vec{n} \wedge \vec{n}' \neq \vec{0}$ alors c’est un vecteur directeur de $\mathcal{P}$ et de $\mathcal{P}'$. Il suffit donc de montrer qu’ils ont un point en commun.
+On a $\vec{u} = \vec{n} \wedge \vec{w}$ directeur de $\mathcal{P}$ et $\vec{v} = \vec{n}' \wedge \vec{w}$ directeur de $\mathcal{P}'$ tels que $\vec{u}$, $\vec{v}$ et $\vec{w}$ soient linéairement indépendants et donc une base de l’espace vectoriel $\R^3$.
+Soient maintenant $A$ et $A'$ dans $\mathcal{P}$ et $\mathcal{P}'$ respectivement. Si $A = A'$ on a terminé et $\mathcal{P} \cap \mathcal{P}' = \{A + \R\vec{w}\}$.
+Sinon comme $\overrightarrow{AA'} = x\vec{u} + y\vec{v} + z\vec{w}$ pour des réels $x, y, z$ on a $A + x\vec{u} = A' - y\vec{v} - z\vec{w} \in \mathcal{P} \cap \mathcal{P}'$ ce qui conclut le cas $\vec{w} = \vec{n} \wedge \vec{n}' \neq \vec{0}$.
+Si $\vec{w} = \vec{n} \wedge \vec{n}' = \vec{0}$, les deux plans ont les mêmes vecteurs directeurs et sont donc confondus ou d’intersection vide.
+`);
+add(C3,String.raw`
+@3d1|d|Définition 3.1 : vecteur $\overrightarrow{AB}$ de $\R^2$ (coordonnées, direction, sens, longueur).¦On considère le plan affine $\R^2$. Soient $A(x_A ; y_A)$ et $B(x_B ; y_B)$ deux points du plan.
+Le vecteur $\overrightarrow{AB}$ est le vecteur dont les coordonnées dans la base canonique sont $\vec{u} = \overrightarrow{AB} = \begin{pmatrix} x_B - x_A \\ y_B - y_A \end{pmatrix}$ ; il est défini par :
+• une direction : celle de la droite $(AB)$,
+• un sens : celui de $A$ vers $B$
+• une longueur : $AB$.
+@3d7|d|Définition 3.7 : repère du plan, repère orthogonal, repère orthonormé.¦On appelle repère du plan la donnée d’un point $O$, appelé origine du repère, et d’une base $(\vec{i} ; \vec{j})$.
+Le repère est dit orthogonal si la base $(\vec{i} ; \vec{j})$ est orthogonale, et orthonormé si la base $(\vec{i} ; \vec{j})$ est orthonormée pour le produit scalaire canonique sur l’espace vectoriel $\R^2$.
+@3d9|d|Définition 3.9 : coordonnées polaires d’un point du plan.¦Soit $(O ; \vec{i} ; \vec{j})$ un repère orthonormé du plan. Soit $M$ un point du plan, distinct de l’origine $O$. $M$ est uniquement déterminé par une mesure de l’angle $\theta = (\vec{i} ; \overrightarrow{OM})$ et par la longueur $OM$.
+Ainsi, $(OM, \theta)$ identifie $M$, et représente les coordonnées polaires du point $M$. Le point $O$ n’a pas de coordonnées polaires.
+@3d11|d|Définition 3.11 : angle $\theta$ entre deux vecteurs du plan.¦Dans le plan on peut (re)définir l’angle $\theta$ entre deux vecteurs $\vec{u}$ et $\vec{v}$ par la relation $\langle \vec{u} ; \vec{v} \rangle = \|\vec{u}\| \|\vec{v}\| \cos\theta$ et signe de $\sin(\theta)$ le même que le signe de $\det(\vec{u}, \vec{v})$.
+@3d15|d|Définition 3.15 : base directe du plan.¦Soient $\vec{i}, \vec{j}$ deux vecteurs du plan formant une base. On dit que $(\vec{i}, \vec{j})$ est directe si et seulement si $\det(\vec{i}, \vec{j}) > 0$.
+Si, de plus $(\vec{i}, \vec{j})$ est orthonormé, elle est directe si et seulement si $\det(\vec{i}, \vec{j}) = 1$.
+@3d19|d|Définition 3.19 : points alignés, droites parallèles, droites perpendiculaires.¦Des points sont dits alignés s’ils sont sur une même droite.
+Deux droites sont dites parallèles si leurs vecteurs directeurs sont colinéaires.
+Deux droites sont perpendiculaires si leurs vecteurs directeurs sont orthogonaux.
+@3d25|d|Définition 3.25 : médiatrice d’un segment.¦On appelle médiatrice du segment $[AB]$ l’ensemble des points $M$ situés à égale distance de $A$ et $B$.
+@3d43|d|Définition 3.43 : vecteurs coplanaires.¦Trois vecteurs de l’espace $\vec{u}$, $\vec{v}$ et $\vec{w}$ sont coplanaires si et seulement s’ils sont liés : il existe $\alpha, \beta, \gamma$ non tous nuls tels que : $\alpha\vec{u} + \beta\vec{v} + \gamma\vec{w} = \vec{0}$.
+@3d47|d|Définition 3.47 : angle de deux vecteurs de l’espace.¦Un angle de l’espace est défini par deux vecteurs $(\vec{u} ; \vec{v})$, la mesure de l’angle est le nombre
+$(\vec{u} ; \vec{v}) = \arccos\left(\dfrac{\langle \vec{u} ; \vec{v} \rangle}{\|\vec{u}\| \|\vec{v}\|}\right) \in [0 ; \pi]$
+La mesure ne dépend donc pas de l’ordre des vecteurs.
+@3d49|d|Définition 3.49 : base directe de $\R^3$.¦Une base $(\vec{i} ; \vec{j} ; \vec{k})$ de $\R^3$ est dite directe si et seulement si $\det_{can}(\vec{i}, \vec{j}, \vec{k}) > 0$.
+@3d61|d|Définition 3.61 : droite de l’espace.¦Soit $A$ un point de l’espace et $\vec{u}$ un vecteur non nul. L’ensemble
+$\mathcal{D}_{A, \vec{u}} = \{M \text{ tel que } \overrightarrow{AM} = t\vec{u} \text{ avec } t \in \R\}$ $= \{A + t\vec{u} \text{ avec } t \in \R\}$
+est la droite passant par $A$ de vecteur directeur $\vec{u}$. Si $A$ et $B$ sont deux points distincts de l’espace, la droite $(AB)$ est la droite passant par $A$ et de vecteur directeur $\overrightarrow{AB}$.
+@3d62|d|Définition 3.62 : droites parallèles, orthogonales, perpendiculaires dans l’espace.¦Deux droites de vecteurs directeurs colinéaires sont parallèles. Deux droites de vecteurs directeurs orthogonaux sont orthogonales. Si, en outre, elles sont sécantes, on dit qu’elles sont perpendiculaires.
+@3d73|d|Définition 3.73 : coordonnées sphériques.¦Dans un repère orthonormé $(O ; \vec{i} ; \vec{j} ; \vec{k})$, on considère $M(x ; y ; z)$.
+• La distance $r = OM = \sqrt{x^2 + y^2 + z^2} \in \R_+$ est le rayon sphérique de $M$.
+• $\theta = \arccos(z/r) = (\vec{k} ; \overrightarrow{OM})$ est la colatitude de $M$.
+• $\varphi = (\vec{i} ; \overrightarrow{OM'})$ où $M'$ est le projeté orthogonal de $M$ sur le plan $(Oxy)$ est la longitude du point $M$.
+Les coordonnées sphériques de $M$ sont $(r ; \theta ; \varphi)$. On a :
+$\begin{cases} x = r\cos(\varphi)\sin(\theta) \\ y = r\sin(\varphi)\sin(\theta) \\ z = r\cos(\theta) \end{cases}$
+@3d74|d|Définition 3.74 : coordonnées cylindriques.¦Dans un repère orthonormé $(O ; \vec{i} ; \vec{j} ; \vec{k})$, on considère $M(x ; y ; z)$. Les coordonnées cylindriques de $M$ sont les trois nombres $(r ; \theta ; z)$ où $[r ; \theta]$ sont les coordonnées polaires, dans le plan $(Oxy)$ orienté par $\vec{k}$, du projeté orthogonal $M'$ de $M$ sur $(Oxy)$. On a :
+$\begin{cases} x = r\cos(\theta) \\ y = r\sin(\theta) \\ z = z \end{cases}$
+@3p32|p|Proposition 3.32 : démontrer que l’aire d’un parallélogramme $ABCD$ est $\mathcal{A}(ABCD) = |\det(\overrightarrow{AB}, \overrightarrow{AD})|$.¦Dans le cas de $\R^2$ les expressions en coordonnées montrent que pour $\vec{n}$ un vecteur unitaire orthogonal à $\overrightarrow{AB}$ on a
+$\det(\overrightarrow{AB}, \overrightarrow{AD}) = \pm\langle \|\overrightarrow{AB}\| \vec{n} ; \overrightarrow{AD} \rangle$ $= \pm AB \cdot d(D, (AB))$
+qui est bien la formule $\text{Base} \times \text{Hauteur}$ de l’aire du parallélogramme.
+@3p58|p|Proposition 3.58 : soit $A$ un point de l’espace et $\vec{n} = \begin{pmatrix} a \\ b \\ c \end{pmatrix}$ un vecteur non nul. Démontrer que l’ensemble des points $M$ tels que $\overrightarrow{AM} \perp \vec{n}$ est un plan d’équation cartésienne $ax + by + cz + d = 0$.¦On applique la définition du produit scalaire pour obtenir ($a \neq 0$) :
+$ax + by + cz + d = 0 \Leftrightarrow \begin{cases} x = x_A - \dfrac{b}{a}t_1 - \dfrac{c}{a}t_2 \\ y = y_A + t_1 \\ z = z_A + t_2 \end{cases}$
+@3p69|p|Proposition 3.69 : soient $\mathcal{D} = (A ; \vec{u})$ et $\mathcal{D}' = (A' ; \vec{u}')$ deux droites non parallèles. Démontrer qu’elles possèdent exactement une perpendiculaire commune, et que $d(\mathcal{D}, \mathcal{D}') = \dfrac{|\langle \vec{u} \wedge \vec{u}' ; \overrightarrow{AA'} \rangle|}{\|\vec{u} \wedge \vec{u}'\|}$.¦Les deux plans $(A ; \vec{u} ; \vec{u} \wedge \vec{u}')$ et $(A' ; \vec{u}' ; \vec{u} \wedge \vec{u}')$ sont bien définis et sécants le long d’une droite $\mathcal{D}_0$ portée par $\vec{u} \wedge \vec{u}'$. Cette droite est la seule répondant au problème et intersecte $\mathcal{D}$ en $H$ et $\mathcal{D}'$ en $H'$. Le théorème de Pythagore et l’inégalité assurent que la distance cherchée est atteinte pour $HH'$.
+On calcule ensuite $\langle \vec{u} \wedge \vec{u}' ; \overrightarrow{AA'} \rangle$ en fonction de $\overrightarrow{HH'}$ pour conclure.
+`);
+const C5='Chapitre 5 : suites';
+add(C5,String.raw`
+@5d1|d|Définition 5.1 : suite, terme de rang $n$, terme général.¦Une suite est une application $u : \N \longrightarrow \R$.
+Pour $n \in \N$, on note $u(n)$ par $u_n$ et on l’appelle $n$-ème terme ou terme de rang $n$ de la suite $u$.
+Lorsque l’on parle pour un nombre $n$ générique $u_n$ s’appelle aussi terme général de la suite.
+@5d2|d|Définition 5.2 : suite explicite.¦Une suite $(u_n)$ est explicite si elle est définie par une fonction $f$ et la relation $\forall n \in \N,\ u_n = f(n)$.
+@5d4|d|Définition 5.4 : suite définie par récurrence.¦Une suite est définie par récurrence lorsqu’on en donne un ou plusieurs termes initiaux et une relation qui permet de définir un terme en fonction de termes précédents.
+@5d6|d|Définition 5.6 : suite des sommes $S_n$.¦Soit $(c_n)$ une suite. Alors on définit pour tout $n$ $S_n = \displaystyle\sum_{k=0}^{n} c_k$.
+@5d8|d|Définition 5.8 : suite implicite.¦Une suite peut également être définie par une/des équation(s).
+@5d10|d|Définition 5.10 : opérations sur les suites réelles.¦L’ensemble des suites réelles $\R^{\N}$ est muni de trois opérations :
+• une addition (interne) : pour toutes suites $u$ et $v$, $u + v = (u_n + v_n)_{n \in \N}$.
+• une multiplication (externe) : pour tout réel $\lambda$ et toute suite $u$, $\lambda u = (\lambda u_n)_{n \in \N}$.
+• une multiplication (interne) : pour toutes suites $u$ et $v$, $uv = (u_n v_n)_{n \in \N}$.
+@5d11|d|Définition 5.11 : suite majorée, minorée, bornée.¦Soit $(u_n)_{n \in \N}$ une suite.
+• $(u_n)_{n \in \N}$ est majorée si $\exists M \in \R\ \forall n \in \N\ u_n \leqslant M$.
+• $(u_n)_{n \in \N}$ est minorée si $\exists m \in \R\ \forall n \in \N\ u_n \geqslant m$.
+• $(u_n)_{n \in \N}$ est bornée si elle est majorée et minorée, ce qui revient à dire : $\exists M \in \R_+\ \forall n \in \N\ |u_n| \leqslant M$.
+@5d14|d|Définition 5.14 : suite (strictement) croissante, décroissante, monotone.¦Soit $(u_n)_{n \in \N}$ une suite.
+• $(u_n)_{n \in \N}$ est (strictement) croissante si $\forall n \in \N\ u_{n+1} \geqslant u_n$ ($u_{n+1} > u_n$).
+• $(u_n)_{n \in \N}$ est (strictement) décroissante si $\forall n \in \N\ u_{n+1} \leqslant u_n$ ($u_{n+1} < u_n$).
+• $(u_n)_{n \in \N}$ est (strictement) monotone si elle est (strictement) croissante ou (strictement) décroissante.
+@5d23|d|Définition 5.23 : limite finie d’une suite.¦La suite $(u_n)_{n \in \N}$ a pour limite $\ell \in \R$ si : pour tout $\epsilon > 0$, il existe un entier naturel $N$ tel que si $n \geqslant N$ alors $|u_n - \ell| \leqslant \epsilon$ :
+$\forall \epsilon > 0\ \exists N \in \N\ \forall n \in \N\ (n \geqslant N \Longrightarrow |u_n - \ell| \leqslant \epsilon)$
+ce qu’on peut réécrire sous la forme
+$\forall \epsilon > 0\ \exists N \in \N\ \forall n \geqslant N\ |u_n - \ell| \leqslant \epsilon$
+On note $\displaystyle\lim_{n \to +\infty} u_n = \ell$
+@5d26|d|Définition 5.26 : limites infinies.¦1. La suite $(u_n)_{n \in \N}$ tend vers $+\infty$, noté $\displaystyle\lim_{n \to +\infty} u_n = +\infty$ si :
+$\forall A > 0\ \exists N \in \N\ \forall n \in \N\ (n \geqslant N \Longrightarrow u_n \geqslant A)$
+2. La suite $(u_n)_{n \in \N}$ tend vers $-\infty$, noté $\displaystyle\lim_{n \to +\infty} u_n = -\infty$ si :
+$\forall A > 0\ \exists N \in \N\ \forall n \in \N\ (n \geqslant N \Longrightarrow u_n \leqslant -A)$
+@5d37|d|Définition 5.37 : suite arithmétique.¦On appelle suite arithmétique de raison $a$ une suite récurrente définie par
+$\begin{cases} u_0 \text{ donné} \\ \forall n \in \N,\ u_{n+1} = u_n + a \end{cases}$
+@5d39|d|Définition 5.39 : suite géométrique.¦On appelle suite géométrique de raison $q$ une suite récurrente définie par
+$\begin{cases} u_0 \text{ donné} \\ \forall n \in \N,\ u_{n+1} = qu_n \end{cases}$
+@5d53|d|Définition 5.53 : suites adjacentes.¦Les suites $(u_n)_{n \in \N}$ et $(v_n)_{n \in \N}$ sont dites adjacentes si
+1. $(u_n)_{n \in \N}$ est croissante et $(v_n)_{n \in \N}$ est décroissante,
+2. pour tout $n \geqslant 0$, on a $u_n \leqslant v_n$,
+3. $\displaystyle\lim_{n \to +\infty} (v_n - u_n) = 0$.
+@5d56|d|Définition 5.56 : suite négligeable devant une autre.¦Soient $u$ et $v$ deux suites, $v$ ne s’annulant pas à partir d’un certain rang. On dit que $u$ est négligeable par rapport à $v$ au voisinage de $+\infty$ si et seulement si
+$\dfrac{u_n}{v_n} \underset{n \to +\infty}{\longrightarrow} 0$
+On note alors $u_n = o_{+\infty}(v_n)$, ou plus simplement $u_n = o(v_n)$, et on lit « $u$ est un petit $o$ de $v$ au voisinage de $+\infty$ ».
+@5d59|d|Définition 5.59 : écriture $u_n = v_n + o(w_n)$.¦Soient $(u_n)$, $(v_n)$ et $(w_n)$ trois suites, on écrira $u_n = v_n + o(w_n)$ pour $u_n - v_n = o(w_n)$.
+@5d62|d|Définition 5.62 : suites équivalentes.¦Soient $u$ et $v$ deux suites, $v$ ne s’annulant pas à partir d’un certain rang. On dit que $u$ et $v$ sont équivalentes au voisinage de $+\infty$ si
+$\dfrac{u_n}{v_n} \underset{n \to +\infty}{\longrightarrow} 1$
+On notera $u_n \underset{+\infty}{\sim} v_n$, ou plus simplement $u_n \sim v_n$.
+@5p16|p|Théorème 5.16 : soit $(u_n)$ définie par $u_n = f(n)$. Démontrer que si $f$ est croissante sur $\R_+$ alors $(u_n)$ est croissante, et que si $f$ est décroissante sur $\R_+$ alors $(u_n)$ est décroissante.¦Soit $n \in \N$. Comme $n < n + 1$, par croissance de $f$ (par ex.) on a $u_n = f(n) \leqslant f(n + 1) = u_{n+1}$. De même dans l’autre cas.
+@5p25|p|Proposition 5.25 : démontrer que si une suite $(u_n)$ admet une limite finie alors celle-ci est unique.¦On raisonne par l’absurde.
+On suppose que $(u_n)$ converge vers $\ell$ et $\ell'$ et que $\ell \neq \ell'$.
+La distance entre $\ell$ et $\ell'$ est non nulle, elle vaut $|\ell - \ell'|$. On pose $\epsilon = \dfrac{|\ell - \ell'|}{3}$ le tiers de cette distance. On s’intéresse aux deux intervalles $[\ell - \epsilon ; \ell + \epsilon]$ et $[\ell' - \epsilon ; \ell' + \epsilon]$.
+Par définition, il existe $N_1 \in \N$ tel que $\forall n \geqslant N_1\ |u_n - \ell| \leqslant \epsilon$. De même on a $N_2 \in \N$ tel que $\forall n \geqslant N_2\ |u_n - \ell'| \leqslant \epsilon$.
+De là pour $N = \max(N_1, N_2)$ alors $|u_N - \ell| \leqslant \epsilon$ c’est-à-dire $\ell - \epsilon \leqslant u_N \leqslant \ell + \epsilon$. On a de la même manière $\ell' - \epsilon \leqslant u_N \leqslant \ell' + \epsilon$.
+Quitte à échanger $\ell$ et $\ell'$ on peut supposer que $\ell' < \ell$. On peut « libérer » la valeur absolue et obtenir
+$u_N \leqslant \ell' + \epsilon = \dfrac{\ell + 2\ell'}{3}$ $< \dfrac{2\ell + \ell'}{3} = \ell - \epsilon$ $\leqslant u_N$
+Ce qui est absurde.
+Ainsi si $(u_n)$ converge vers $\ell$ et $\ell'$ alors $\ell = \ell'$.
+@5p42|p|Proposition 5.42 : démontrer que si $(u_n)$ est bornée et $\displaystyle\lim_{n \to +\infty} v_n = 0$ alors $\displaystyle\lim_{n \to +\infty} (u_n \times v_n) = 0$.¦Il s’agit de montrer que
+$\forall \epsilon > 0,\ \exists N \text{ tel que } \forall n \geqslant N,\ |u_n v_n| \leqslant \epsilon$
+La suite $(u_n)_{n \in \N}$ est bornée, on peut donc trouver un réel $M > 0$ tel que pour tout entier naturel $n$ on ait $|u_n| \leqslant M$.
+Fixons $\epsilon > 0$. On cherche un $N$ qui marche !
+On applique la définition de limite à la suite $(v_n)_{n \in \N}$ pour $\dfrac{\epsilon}{M}$. Il existe donc un entier naturel $N$ tel que pour tout $n \geqslant N$ on a $|v_n| \leqslant \dfrac{\epsilon}{M}$.
+Mais alors pour tout $n \geqslant N$ on a : $|u_n v_n| = |u_n||v_n| \leqslant M \times \dfrac{\epsilon}{M} = \epsilon$.
+Le raisonnement précédent est vrai quel que soit le $\epsilon$ choisi et $M$ est fixe.
+On a bien montré que $\displaystyle\lim_{n \to +\infty} (u_n \times v_n) = 0$.
+@5p44|p|Proposition 5.44 : démontrer que si $(u_n)$ et $(v_n)$ convergent vers $\ell$ et $\ell'$ et si $u_n \leqslant v_n$ à partir d’un certain rang, alors $\ell \leqslant \ell'$.¦Supposons au contraire que $\ell > \ell'$. En notant $d = |\ell - \ell'|$ la distance (non nulle) entre $\ell$ et $\ell'$, cela signifie qu’à partir d’un certain rang, les termes de la suite $(u_n)$ se trouvent dans l’intervalle $]\ell - \dfrac{d}{3} ; \ell + \dfrac{d}{3}[$ (c’est la définition de la limite avec $\epsilon = \dfrac{d}{3}$).
+Or, $v_n \geqslant u_n$, donc, à partir d’un certain rang $v_n > \ell - \dfrac{d}{3}$. Donc l’intervalle $]\ell' - \dfrac{d}{3} ; \ell' + \dfrac{d}{3}[$ ne contient aucun élément de la suite $(v_n)$ à partir d’un certain rang : absurde.
+@5p45|p|Théorème 5.45 (théorème des gendarmes) : soient $(u_n)$, $(v_n)$ et $(w_n)$ trois suites telles que $\forall n \in \N\ u_n \leqslant v_n \leqslant w_n$ et $\displaystyle\lim_{n \to +\infty} u_n = \ell = \lim_{n \to +\infty} w_n$. Démontrer que $(v_n)$ converge et $\displaystyle\lim_{n \to +\infty} v_n = \ell$.¦En soustrayant la suite $(u_n)_{n \in \N}$, on se ramène à montrer l’énoncé suivant : si $(u_n)_{n \in \N}$ et $(v_n)_{n \in \N}$ sont deux suites telles que : $\forall n \in \N,\ 0 \leqslant u_n \leqslant v_n$ et $\displaystyle\lim_{n \to +\infty} v_n = 0$, alors $(u_n)_{n \in \N}$ converge et $\displaystyle\lim_{n \to +\infty} u_n = 0$.
+Soit $\epsilon > 0$ et $N$ un entier naturel tel que $n \geqslant N$ implique $|v_n| < \epsilon$. Comme $|u_n| = u_n \leqslant v_n = |v_n|$, on a donc : $n \geqslant N$ implique $|u_n| < \epsilon$. On a bien montré que $\displaystyle\lim_{n \to +\infty} u_n = 0$.
+@5p54|p|Théorème 5.54 : démontrer que deux suites adjacentes $(u_n)_{n \in \N}$ et $(v_n)_{n \in \N}$ convergent vers la même limite.¦• La suite $(u_n)_{n \in \N}$ est croissante et majorée par $v_0$, donc elle converge vers une limite $\ell$.
+• La suite $(v_n)_{n \in \N}$ est décroissante et minorée par $u_0$, donc elle converge vers une limite $\ell'$.
+• Donc $\ell' - \ell = \displaystyle\lim_{n \to +\infty} (v_n - u_n) = 0$, d’où $\ell' = \ell$.
+`);
+const C6='Chapitre 6 : dimension finie';
+add(C6,String.raw`
+@6d0|d|Définition (rappel) : famille génératrice, famille libre, base.¦Soit $E$ un $\mathbb{K}$ espace vectoriel et $(e_1, \dots, e_n)$ une famille de vecteurs de $E$.
+• La famille $(e_1, \dots, e_n)$ est génératrice si et seulement si $\operatorname{Vect}(e_1, \dots, e_n) = E$.
+• La famille $(e_1, \dots, e_n)$ est libre si et seulement si
+$\forall \lambda_1, \dots, \lambda_n \in \mathbb{K},\ \lambda_1 e_1 + \cdots + \lambda_n e_n = 0 \Rightarrow \lambda_1 = \cdots = \lambda_n = 0$.
+• $(e_1, \dots, e_n)$ est une base si c’est une famille libre et génératrice.
+@6d1|d|Proposition 6.1 : projecteur et symétrie associés à deux sous-espaces supplémentaires.¦Soit $E$ un espace vectoriel et $F$ et $G$ deux sous espaces supplémentaires. Tout $u \in E$ se décompose de façon unique en $u = v + w$ avec $v \in F$ et $w \in G$. On définit alors
+$p(u) = v$, et $s(u) = v - w$.
+Alors $p$ est un endomorphisme de $E$ appelé projecteur sur $F$ parallèlement à $G$.
+$s$ est un endomorphisme de $E$ appelé symétrie par rapport à $F$ parallèlement à $G$.
+@6d5|d|Définition 6.5 : espace vectoriel de dimension finie.¦Soit $E$ un $\mathbb{K}$-espace vectoriel. On dit que $E$ est de dimension finie s’il existe une famille génératrice de $E$ ayant un nombre fini d’éléments.
+@6d16|d|Définition 6.16 : rang d’une famille de vecteurs.¦Soit $E$ un $\mathbb{K}$-espace vectoriel de dimension finie. Soit $(e_1, \dots, e_p)$ une famille de vecteurs de $E$. On appelle rang de la famille $(e_1, \dots, e_p)$ la dimension de l’espace vectoriel $\operatorname{Vect}(e_1, \dots, e_p)$. On le note $\operatorname{rg}(e_1, \dots, e_p)$.
+@6d21|d|Définition 6.21 : hyperplan.¦Tout sous-espace vectoriel de $E$ de dimension $n - 1$ est appelé hyperplan de $E$. Pour $n = 3$, un hyperplan est un plan vectoriel ; pour $n = 2$, un hyperplan est une droite vectorielle.
+@6d34|d|Définition 6.34 : rang d’une application linéaire.¦Soient $E$ et $F$ deux $\mathbb{K}$-espaces vectoriels de dimension finie, et $f \in \mathcal{L}(E, F)$. On appelle rang de $f$ la dimension de son image :
+$\operatorname{rg}(f) = \dim(\operatorname{Im}(f))$
+@6d36|d|Définition 6.36 : matrice d’une application linéaire dans deux bases.¦Soient $E$ et $F$ deux $\mathbb{K}$-espaces vectoriels de dimensions respectives $p$ et $n$. Soient $\mathcal{B} = (b_1, \dots, b_p)$ une base de $E$, et $\mathcal{C} = (c_1, \dots, c_n)$ une base de $F$. Soit $f \in \mathcal{L}(E, F)$ une application linéaire de $E$ dans $F$.
+Il existe alors des coefficients $a_{i,j} \in \mathbb{K}$ tels que
+$\forall j \in \{1, \dots, p\},\ f(b_j) = a_{1,j}c_1 + a_{2,j}c_2 + \cdots + a_{n,j}c_n$.
+On regroupe ces coefficients dans un « tableau » appelé matrice de $f$ dans les bases $\mathcal{B}$ au départ et $\mathcal{C}$ à l’arrivée.
+$\operatorname{Mat}_{\mathcal{B}, \mathcal{C}}(f) = \begin{pmatrix} a_{1,1} & \cdots & a_{1,j} & \cdots & a_{1,p} \\ \vdots & & \vdots & & \vdots \\ a_{n,1} & \cdots & a_{n,j} & \cdots & a_{n,p} \end{pmatrix}$
+La $j$-ième colonne donne les coordonnées de $f(b_j)$ dans la base $\mathcal{C}$.
+@6p9|p|Proposition 6.9 : soient $E$ un $\mathbb{K}$-espace vectoriel et $\mathcal{B} = (e_1, \dots, e_n)$ une famille de $E$. Démontrer que $\mathcal{B}$ est une base de $E$ si et seulement si tout $y \in E$ s’écrit comme une unique combinaison linéaire des vecteurs de $\mathcal{B}$.¦1. Supposons que $\mathcal{B}$ est une base. Montrons que
+$\forall y \in E,\ \exists !(\lambda_1, \dots, \lambda_n) \in \mathbb{K}^n,\ y = \lambda_1 e_1 + \cdots + \lambda_n e_n$.
+Soit $y \in E$. Comme $\mathcal{B}$ est une base, c’est une famille génératrice donc il existe $(\lambda_1, \dots, \lambda_n) \in \mathbb{K}^n$ tel que $y = \lambda_1 e_1 + \cdots + \lambda_n e_n$.
+Supposons qu’il existe aussi une décomposition $y = \mu_1 e_1 + \cdots + \mu_n e_n$ avec $(\mu_1, \dots, \mu_n) \in \mathbb{K}^n$. On déduit de ces deux égalités que
+$(\lambda_1 - \mu_1)e_1 + \cdots + (\lambda_n - \mu_n)e_n = 0$
+et donc que pour tout $i \in \{1, \dots, n\}$, $\lambda_i - \mu_i = 0$ car la famille $\mathcal{B}$ est libre. Comme on a $\lambda_1 = \mu_1, \dots, \lambda_n = \mu_n$, la décomposition est unique.
+2. Supposons maintenant que $\forall y \in E,\ \exists !(\lambda_1, \dots, \lambda_n) \in \mathbb{K}^n,\ y = \lambda_1 e_1 + \cdots + \lambda_n e_n$. Montrons que $\mathcal{B}$ est une base. L’hypothèse donne immédiatement que $\mathcal{B}$ est génératrice. Montrons que la famille est aussi libre. Soient $\lambda_1, \dots, \lambda_n \in \mathbb{K}$ tels que $\lambda_1 e_1 + \cdots + \lambda_n e_n = 0$. Comme on a aussi $0 = 0e_1 + \cdots + 0e_n$ on obtient par unicité que $\lambda_1 = 0, \dots, \lambda_n = 0$.
+@6p14|p|Théorème 6.14 : soient $E$ un $\mathbb{K}$-espace vectoriel de dimension $n$ et $\mathcal{F} = (v_1, \dots, v_n)$ une famille de $n$ vecteurs de $E$. Démontrer l’équivalence entre : (i) $\mathcal{F}$ est une base de $E$, (ii) $\mathcal{F}$ est une famille libre de $E$, (iii) $\mathcal{F}$ est une famille génératrice de $E$.¦• Les implications (i) $\Longrightarrow$ (ii) et (i) $\Longrightarrow$ (iii) découlent de la définition d’une base.
+• Voici la preuve de (ii) $\Longrightarrow$ (i).
+Si $\mathcal{F}$ est une famille libre ayant $n$ éléments, alors par le théorème de la base incomplète il existe une famille $\mathcal{F}'$ telle que $\mathcal{F} \cup \mathcal{F}'$ soit une base de $E$. D’une part $\mathcal{F} \cup \mathcal{F}'$ est une base de $E$ qui est de dimension $n$, donc $\operatorname{Card}(\mathcal{F} \cup \mathcal{F}') = n$. Mais d’autre part $\operatorname{Card}(\mathcal{F} \cup \mathcal{F}') = \operatorname{Card}\mathcal{F} + \operatorname{Card}\mathcal{F}'$ et par hypothèse $\operatorname{Card}\mathcal{F} = n$. Donc $\operatorname{Card}\mathcal{F}' = 0$, ce qui implique que $\mathcal{F}' = \emptyset$ et donc que $\mathcal{F}$ est déjà une base de $E$.
+• Voici la preuve de (iii) $\Longrightarrow$ (i).
+Par hypothèse, $\mathcal{F}$ est cette fois une famille génératrice. Toujours par le théorème de la base incomplète, on peut extraire de cette famille une base $\mathcal{B} \subset \mathcal{F}$. Puis, $\operatorname{Card}\mathcal{B} = n$, donc $n = \operatorname{Card}\mathcal{B} \leqslant \operatorname{Card}\mathcal{F} = n$. Donc $\mathcal{B} = \mathcal{F}$ et $\mathcal{F}$ est bien une base.
+@6p17|p|Proposition 6.17 : soit $E$ un $\mathbb{K}$-espace vectoriel de dimension finie $n$ et $(e_1, \dots, e_p)$ une famille de vecteurs de $E$. Démontrer que $(e_1, \dots, e_p)$ est libre si et seulement si $\operatorname{rg}(e_1, \dots, e_p) = p$ (et génératrice si et seulement si $\operatorname{rg}(e_1, \dots, e_p) = n$).¦On montre le premier point, le deuxième étant similaire.
+Supposons que $(e_1, \dots, e_p)$ est libre. Alors comme par définition $(e_1, \dots, e_p)$ est génératrice de $F = \operatorname{Vect}(e_1, \dots, e_p)$ c’est une base de $F$ et $\dim(F) = \operatorname{rg}(e_1, \dots, e_p) = p$.
+Réciproquement, supposons que $\operatorname{rg}(e_1, \dots, e_p) = p$. La famille $(e_1, \dots, e_p)$ étant génératrice de $F = \operatorname{Vect}(e_1, \dots, e_p)$ qui est de dimension $p$, c’est une base de $F$. C’est donc une famille libre.
+@6p32|p|Théorème 6.32 : soient $E$ et $F$ deux $\mathbb{K}$-espaces vectoriels de dimension finie tels que $\dim(E) = \dim(F)$, et $f \in \mathcal{L}(E, F)$. Démontrer l’équivalence entre : (i) $f$ est injective, (ii) $f$ est surjective, (iii) $f$ est bijective.¦$E$ étant de dimension finie, on se donne une base $\mathcal{B} = (e_1, \dots, e_n)$ de $E$. Par hypothèse on a $\dim(F) = n$.
+(iii) $\Rightarrow$ (i) et (iii) $\Rightarrow$ (ii) D’après la définition de bijectif.
+(i) $\Rightarrow$ (iii) On suppose l’application $f$ injective. Alors la famille $(f(e_1), \dots, f(e_n))$ est libre à $n = \dim(F)$ éléments. Cette famille est donc une base de $F$. L’image de la base $(e_1, \dots, e_n)$ est donc une base et $f$ est bijective.
+(ii) $\Rightarrow$ (iii) On suppose l’application $f$ surjective. Alors la famille $(f(e_1), \dots, f(e_n))$ est génératrice à $n = \dim(F)$ éléments. Cette famille est donc une base de $F$. L’image de la base $(e_1, \dots, e_n)$ est donc une base et $f$ est bijective.
+@6p35|p|Théorème 6.35 (théorème du rang) : soient $E$ et $F$ deux $\mathbb{K}$-espaces vectoriels de dimension finie, et $f \in \mathcal{L}(E, F)$. Démontrer que $\dim(E) = \dim(\operatorname{Ker}(f)) + \dim(\operatorname{Im}(f))$.¦Soit $n = \dim(E)$. On prend une base $(e_1, \dots, e_p)$ de $\operatorname{Ker}(f)$, qui existe puisqu’on est en dimension finie. On complète cette base en une base $(e_1, \dots, e_p, e_{p+1}, \dots, e_n)$ de $E$. Mais alors, puisque
+$f(e_1) = f(e_2) = \cdots = f(e_p) = 0$,
+la famille $(f(e_{p+1}), \dots, f(e_n))$ est une famille génératrice de $\operatorname{Im}(f)$. Par ailleurs cette famille est libre (car $\operatorname{Vect}(e_{p+1}, \dots, e_n)$ est un supplémentaire de $\operatorname{Ker}(f)$). C’est donc une base de $\operatorname{Im}(f)$.
+Ainsi, $\dim(\operatorname{Ker}(f)) = p$, $\dim(\operatorname{Im}(f)) = n - p$ et
+$\dim(\operatorname{Ker}(f)) + \dim(\operatorname{Im}(f)) = n = \dim(E)$.
+`);
+const C1='Chapitre 1 : logique et récurrence';
+add(C1,String.raw`
+@1dA|d|Définition : assertion.¦Une assertion est une phrase soit vraie, soit fausse, pas les deux en même temps.
+@1dQ|d|Notation : les quantificateurs $\forall$, $\exists$, $\exists !$.¦Les quantificateurs sont
+• Le quantificateur universel, noté $\forall$, se lit « quel que soit ... » ou « pour tout ... ».
+• Le quantificateur existentiel noté $\exists$, se lit « il existe (au moins) un .... ».
+• On rencontre parfois « $\exists !$ » qui se lit « il existe exactement un ... » ou « il existe un unique ... »
+@1d5|d|Définition 1.5 : implication, condition suffisante, condition nécessaire.¦Une implication est une assertion de la forme « si $P$ alors $Q$ ». On dit encore que $P$ est une condition suffisante pour $Q$, ou que $Q$ est une condition nécessaire à $P$.
+En écriture symbolique : $P \Longrightarrow Q$.
+@1d9|d|Définition 1.9 : implication réciproque.¦L’implication « $Q \Longrightarrow P$ » est appelée l’implication réciproque de « $P \Longrightarrow Q$ ». Les valeurs de vérités d’une implication et de sa réciproque sont a priori indépendantes.
+@1d10|d|Définition 1.10 : équivalence.¦Une équivalence est une assertion de la forme « $P$ si et seulement si $Q$ ».
+On dit encore que $P$ équivaut à $Q$ ou que « $P$ est une condition nécessaire et suffisante à $Q$ ».
+On abrège parfois « si et seulement si » en « $P$ ssi $Q$ ».
+Symboliquement on note « $P \Longleftrightarrow Q$ » : une équivalence est une double implication : « $P \Longrightarrow Q$ et $Q \Longrightarrow P$ ».
+@1d16|d|Définition 1.16 : inclusion, intersection, réunion, différence, complémentaire.¦Soient $A$ et $B$ deux ensembles.
+1. Si tout élément de $A$ est aussi un élément de $B$, on dit que $A$ est inclus dans $B$, ce que l’on note $A \subset B$.
+$A \subset B \Longleftrightarrow$ « $\forall x \in A,\ x \in B$ »
+2. L’intersection de $A$ et $B$ est l’ensemble défini par
+$x \in A \cap B \Longleftrightarrow (x \in A \text{ et } x \in B)$.
+3. La réunion de $A$ et $B$ est l’ensemble défini par :
+$x \in A \cup B \Longleftrightarrow (x \in A \text{ ou } x \in B)$.
+4. L’ensemble $A$ privé de $B$ est défini par :
+$x \in A \setminus B \Longleftrightarrow (x \in A \text{ et } x \notin B)$.
+5. Si $A \subset B$, le complément de $A$ dans $B$ est $\overline{A} = \complement_B A = B \setminus A = \{x \in B \mid x \notin A\}$.
+@1d18|d|Définition 1.18 : produit cartésien.¦Soient $E$ et $F$ deux ensembles. Le produit cartésien, noté $E \times F$, est l’ensemble des couples $(x, y)$ où $x \in E$ et $y \in F$.
+On définit de même les produits cartésiens à plusieurs facteurs ainsi que $A^2 = A \times A$, $A^3 = A \times A \times A$, ... Un $p$-uplet ou une $p$-liste d’éléments de $A$ est un élément de $A^p$.
+@1d20|d|Définition 1.20 : application (ou fonction).¦Une application (ou une fonction) $f : E \longrightarrow F$, c’est la donnée pour chaque élément $x \in E$ d’un unique élément de $F$ noté $f(x)$.
+Une fonction (numérique) est une application de $\R$ dans $\R$.
+@1d21|d|Définition 1.21 : ensemble de définition, ensemble d’arrivée, image, antécédents.¦Soit $f : E \longrightarrow F$ une application entre deux ensembles.
+• $E$ est appelé l’ensemble de définition de $f$.
+• $F$ est l’ensemble d’arrivée de $f$.
+• pour tout $x \in E$, $f(x)$ est l’image de $x$ par l’application $f$.
+• pour tout $y \in F$, les solutions (en $x$) de l’équation $y = f(x)$ d’inconnue $x$ forment l’ensemble des antécédents de $y$ par $f$.
+Cet ensemble peut être vide, ou contenir un, plusieurs, voire une infinité d’éléments.
+@1d23|d|Définition 1.23 : égalité de deux applications.¦Deux applications $f, g : E \longrightarrow F$ sont égales si et seulement si pour tout $x \in E$, $f(x) = g(x)$. On note alors $f = g$.
+@1d25|d|Définition 1.25 : image directe et image réciproque.¦Soit $A \subset E$ et $f : E \longrightarrow F$, l’image directe de $A$ par $f$ est l’ensemble
+$f(A) = \{f(x) \mid x \in A\}$
+Soit $B \subset F$ et $f : E \longrightarrow F$, l’image réciproque de $B$ par $f$ est l’ensemble
+$f^{-1}(B) = \{x \in E \mid f(x) \in B\}$
+@1d26|d|Définition 1.26 : application injective.¦Soient $E, F$ deux ensembles et $f : E \longrightarrow F$ une application. $f$ est injective si pour tout $x, x' \in E$ avec $f(x) = f(x')$ alors $x = x'$. Autrement dit :
+$\forall x, x' \in E\ (f(x) = f(x') \Longrightarrow x = x')$
+@1d27|d|Définition 1.27 : application surjective.¦Soient $E, F$ deux ensembles et $f : E \longrightarrow F$ une application. $f$ est surjective si pour tout $y \in F$, il existe $x \in E$ tel que $y = f(x)$. Autrement dit :
+$\forall y \in F\ \exists x \in E\ (y = f(x))$
+@1d31|d|Définition 1.31 : application bijective.¦On dit que $f$ est bijective si et seulement si elle est injective et surjective. Autrement dit
+$\forall y \in F\ \exists !x \in E\ (y = f(x))$
+@1d32|d|Définition 1.32 : composition de deux applications.¦Soient $f : E \longrightarrow F$ et $g : F \longrightarrow G$ alors la composée $g \circ f : E \longrightarrow G$ est l’application définie par
+$\forall x \in E,\ (g \circ f)(x) = g(f(x))$.
+@1d34|d|Proposition 1.34 : application réciproque d’une bijection.¦Dans le cas où $f : E \longrightarrow F$ est une application bijective, pour tout $y \in F$, on note $f^{-1}(y)$ l’unique antécédent de $y$ par $f$. L’application réciproque de $f$ est l’application
+$f^{-1} : F \longrightarrow E$, $y \longmapsto f^{-1}(y)$
+Par définition, $f \circ f^{-1} = \mathrm{Id}_F$ et $f^{-1} \circ f = \mathrm{Id}_E$.
+@1d38|d|Définition 1.38 : symboles $\sum$ et $\prod$.¦Soient les nombres $a_0, \dots, a_n$. On pose :
+$\displaystyle\sum_{k=0}^{n} a_k = a_0 + a_1 + \cdots + a_n$ et $\displaystyle\prod_{k=0}^{n} a_k = a_0 \times a_1 \times \cdots \times a_n$
+@1d42|d|Définition 1.42 : factorielle.¦Pour $n \in \N$, le nombre factorielle $n$ est : $n! = \displaystyle\prod_{k=1}^{n} k = 1 \times 2 \times 3 \times \cdots \times n$
+On pose aussi $0! = 1$.
+@1d44|d|Définition 1.44 : coefficient binomial.¦Soient $n$ et $k$ deux entiers.
+Le nombre de parties à $k$ éléments d’un ensemble à $n$ éléments est noté $\dbinom{n}{k}$ ou $C_n^k$. C’est le nombre de façons de choisir $k$ objets dans un ensemble à $n$ objets.
+Sa valeur vaut $\dbinom{n}{k} = \dfrac{n \cdot (n-1) \cdot (n-2) \cdots (n-k+1)}{k!} = \dfrac{n!}{k!(n-k)!}$
+En particulier $\dbinom{n}{k} = 0$ dès que $k > n$.
+Les nombres $\dbinom{n}{k}$ s’appellent coefficients binomiaux.
+@1d50|d|Définition 1.50 : fonctions hyperboliques.¦Les fonctions trigonométriques hyperboliques sont définies par
+$\forall x \in \R,\ \operatorname{ch}(x) = \dfrac{e^x + e^{-x}}{2}$ $\operatorname{sh}(x) = \dfrac{e^x - e^{-x}}{2}$ et $\operatorname{th}(x) = \dfrac{\operatorname{sh}(x)}{\operatorname{ch}(x)}$
+@1p41|p|Proposition 1.41 : soit $n \in \N$. Démontrer que 1) $\displaystyle\sum_{k=1}^{n} 1 = n$ ; 2) $\displaystyle\sum_{k=1}^{n} k = \dfrac{n(n+1)}{2}$ ; 3) $\forall x \in \C \setminus \{1\},\ \displaystyle\sum_{k=0}^{n} x^k = \dfrac{1 - x^{n+1}}{1 - x}$.¦Pour 1) il faut compter le nombre de termes.
+Pour 2) On note $S_n = \displaystyle\sum_{k=1}^{n} k$. On a alors
+$S_n = 1 + 2 + 3 + \cdots + n$
+$S_n = n + (n-1) + \cdots + 1$
+donc en sommant les deux lignes
+$2S_n = (n+1) + (n+1) + \cdots + (n+1) = n(n+1)$
+d’où le résultat.
+Pour 3) on calcule $(x - 1)\displaystyle\sum_{k=0}^{n} x^k$.
+@1p46|p|Proposition 1.46 (triangle de Pascal) : soit $n \in \N$. Démontrer que $\forall\, 0 < k < n$, $\dbinom{n}{k} = \dbinom{n-1}{k} + \dbinom{n-1}{k-1}$.¦Soit $n \in \N$ et $k \in \N$ tel que $0 < k < n$. Soit $E = \{1, \cdots, n\}$ un ensemble qui a $n$ éléments (en fait n’importe quel tel ensemble marche) et $a = n \in E$.
+On pose $F = E \setminus \{a\} = \{1, \cdots, n-1\}$.
+Soit $A \subset E$ un ensemble à $k$ éléments. Alors ou bien $A \subset F$ ou bien $a = n \in A$. Cette disjonction donne
+$\dbinom{n}{k} = \dbinom{n-1}{k} + \dbinom{n-1}{k-1}$
+@1p48|p|Théorème 1.48 (binôme de Newton) : soient $a, b \in \R$ (ou $\C$) et $n$ un entier positif. Démontrer que $(a + b)^n = \displaystyle\sum_{k=0}^{n} \dbinom{n}{k} a^{n-k} b^k$.¦Nous allons effectuer une récurrence sur $n$. Soit $(P_n)$ l’assertion : $(a + b)^n = \displaystyle\sum_{k=0}^{n} \dbinom{n}{k} a^{n-k} b^k$.
+• Initialisation. Pour $n = 1$, $(a + b)^1 = \dbinom{1}{0} a^1 b^0 + \dbinom{1}{1} a^0 b^1$. Ainsi $P_1$ est vraie.
+• Hérédité. Fixons $n \geqslant 2$ et supposons que $P_{n-1}$ est vraie.
+$(a + b)^n = (a + b) \cdot (a + b)^{n-1}$
+$= a\left(a^{n-1} + \cdots + \dbinom{n-1}{k} a^{n-1-k} b^k + \cdots + b^{n-1}\right)$ $+ b\left(a^{n-1} + \cdots + \dbinom{n-1}{k-1} a^{n-1-(k-1)} b^{k-1} + \cdots + b^{n-1}\right)$
+$= \cdots + \left(\dbinom{n-1}{k} + \dbinom{n-1}{k-1}\right) a^{n-k} b^k + \cdots$
+$= \cdots + \dbinom{n}{k} a^{n-k} b^k + \cdots$ $= \displaystyle\sum_{k=0}^{n} \dbinom{n}{k} a^{n-k} b^k$
+Ainsi $P_n$ est vérifiée.
+• Conclusion. Par le principe de récurrence $P_n$ est vraie, pour tout $n \geqslant 1$.
+`);
+const C4='Chapitre 4 : espaces vectoriels';
+add(C4,String.raw`
+@4d1|d|Définition 4.1 : espace vectoriel.¦Un $\mathbb{K}$-espace vectoriel est un ensemble non vide $E$ muni :
+• d’une loi de composition interne, c’est-à-dire d’une application de $E \times E$ dans $E$ :
+$E \times E \longrightarrow E$, $(u, v) \mapsto u + v$
+• d’une loi de composition externe, c’est-à-dire d’une application de $\mathbb{K} \times E$ dans $E$ :
+$\mathbb{K} \times E \longrightarrow E$, $(\lambda, u) \mapsto \lambda \cdot u$
+qui vérifient les propriétés suivantes :
+1. $u + v = v + u$ (pour tous $u, v \in E$)
+2. $u + (v + w) = (u + v) + w$ (pour tous $u, v, w \in E$)
+3. Il existe un élément neutre $0_E \in E$ tel que $u + 0_E = u$ (pour tout $u \in E$)
+4. Tout $u \in E$ admet un symétrique $u'$ tel que $u + u' = 0_E$. Cet élément $u'$ est noté $-u$.
+5. $1 \cdot u = u$ (pour tout $u \in E$)
+6. $\lambda \cdot (\mu \cdot u) = (\lambda\mu) \cdot u$ (pour tous $\lambda, \mu \in \mathbb{K}$, $u \in E$)
+7. $\lambda \cdot (u + v) = \lambda \cdot u + \lambda \cdot v$ (pour tous $\lambda \in \mathbb{K}$, $u, v \in E$)
+8. $(\lambda + \mu) \cdot u = \lambda \cdot u + \mu \cdot u$ (pour tous $\lambda, \mu \in \mathbb{K}$, $u \in E$)
+@4d9|d|Définition 4.9 : combinaison linéaire.¦Soit $n \geqslant 1$ un entier, soient $v_1, v_2, \dots, v_n$, $n$ vecteurs d’un espace vectoriel $E$.
+• Tout vecteur de la forme $u = \lambda_1 v_1 + \lambda_2 v_2 + \cdots + \lambda_n v_n$ (où $\lambda_1, \lambda_2, \dots, \lambda_n$ sont des éléments de $\mathbb{K}$) est appelé combinaison linéaire des vecteurs $v_1, v_2, \dots, v_n$.
+• Les scalaires $\lambda_1, \lambda_2, \dots, \lambda_n$ sont appelés coefficients de la combinaison linéaire.
+• On dit que $x \in E$ est une combinaison linéaire des $v_i$ s’il existe $\lambda_1, \dots, \lambda_n \in \mathbb{K}$ tels que $x = \lambda_1 v_1 + \lambda_2 v_2 + \cdots + \lambda_n v_n$
+@4d11|d|Définition 4.11 : sous-espace vectoriel.¦Soit $E$ un $\mathbb{K}$-espace vectoriel. Une partie $F$ non vide de $E$ est appelée un sous-espace vectoriel si les restrictions de $+$ et $\cdot$ à $F$ en font un espace vectoriel.
+@4d19|d|Définition 4.19 : somme de deux sous-espaces vectoriels.¦Soient $F$ et $G$ deux sous-espaces vectoriels d’un $\mathbb{K}$-espace vectoriel $E$. L’ensemble de tous les éléments $u + v$, où $u$ est un élément de $F$ et $v$ un élément de $G$, est appelé somme des sous-espaces vectoriels $F$ et $G$.
+Cette somme est notée $F + G$. On a donc $F + G = \{u + v \mid u \in F,\ v \in G\}$.
+@4d22|d|Définition 4.22 : somme directe.¦Soient $F$ et $G$ deux sous-espaces vectoriels de $E$. $F$ et $G$ sont en somme directe dans $E$ si $F \cap G = \{0_E\}$.
+On note alors $F \oplus G$ la somme $F + G$.
+@4d23|d|Définition 4.23 : sous-espaces supplémentaires.¦Soient $F$ et $G$ deux sous-espaces vectoriels de $E$ tels que
+• $F \cap G = \{0_E\}$ ($F$ et $G$ sont en somme directe)
+• $F + G = E$.
+On dit que $F$ et $G$ sont des sous-espaces vectoriels supplémentaires dans $E$. On note $F \oplus G = E$.
+@4d29|d|Définition 4.29 : famille libre, famille liée.¦Une famille $\{v_1, v_2, \dots, v_p\}$ de $E$ est une famille libre ou linéairement indépendante si pour toute combinaison linéaire nulle $\lambda_1 v_1 + \lambda_2 v_2 + \cdots + \lambda_p v_p = 0$ on a $\lambda_1 = 0,\ \lambda_2 = 0,\ \dots,\ \lambda_p = 0$.
+Dans le cas contraire, c’est-à-dire s’il existe une combinaison linéaire nulle à coefficients non tous nuls, on dit que la famille est liée ou linéairement dépendante. Une telle combinaison linéaire s’appelle alors une relation de dépendance linéaire entre les $v_j$.
+@4d35|d|Définition 4.35 : famille génératrice.¦Soient $v_1, \dots, v_p$ des vecteurs de $E$. La famille $\{v_1, \dots, v_p\}$ est une famille génératrice de l’espace vectoriel $E$ si tout vecteur de $E$ est une combinaison linéaire des vecteurs $v_1, \dots, v_p$.
+Ce qui peut s’écrire aussi : $\forall v \in E\ \exists \lambda_1, \dots, \lambda_p \in \mathbb{K}\ \ v = \lambda_1 v_1 + \cdots + \lambda_p v_p$
+On dit aussi que la famille $\{v_1, \dots, v_p\}$ engendre l’espace vectoriel $E$.
+@4d37|d|Définition 4.37 : base d’un espace vectoriel.¦Soit $E$ un $\mathbb{K}$-espace vectoriel. Une famille $\mathcal{B} = (v_1, v_2, \dots, v_n)$ de vecteurs de $E$ est une base de $E$ si $\mathcal{B}$ est une famille libre et génératrice.
+@4d41|d|Définition 4.41 : application linéaire.¦Soient $E$ et $F$ deux $\mathbb{K}$-espaces vectoriels. Une application $f$ de $E$ dans $F$ est une application linéaire si elle satisfait aux deux conditions suivantes :
+1. $f(u + v) = f(u) + f(v)$, pour tous $u, v \in E$ ;
+2. $f(\lambda \cdot u) = \lambda \cdot f(u)$, pour tout $u \in E$ et tout $\lambda \in \mathbb{K}$.
+Autrement dit : une application est linéaire si elle « respecte » les deux lois d’un espace vectoriel.
+L’ensemble des applications linéaires de $E$ dans $F$ est noté $\mathcal{L}(E, F)$.
+@4d51|d|Définition 4.51 : noyau d’une application linéaire.¦Soient $E$ et $F$ deux $\mathbb{K}$-espaces vectoriels et $f$ une application linéaire de $E$ dans $F$. Le noyau de $f$, noté $\operatorname{Ker}(f)$, est l’ensemble des éléments de $E$ dont l’image est $0_F$ :
+$\operatorname{Ker}(f) = \{x \in E \mid f(x) = 0_F\}$
+Autrement dit, le noyau est l’image réciproque du vecteur nul de l’espace d’arrivée : $\operatorname{Ker}(f) = f^{-1}(\{0_F\})$.
+@4d63|d|Définition 4.63 : isomorphisme, automorphisme.¦Soient $E$ et $F$ deux $\mathbb{K}$-espaces vectoriels.
+• Une application linéaire bijective de $E$ sur $F$ est appelée isomorphisme d’espaces vectoriels. Les deux espaces vectoriels $E$ et $F$ sont alors dits isomorphes. On note $\operatorname{Isom}(E, F)$ l’ensemble des isomorphismes de $E$ dans $F$.
+• Un endomorphisme bijectif de $E$ (c’est-à-dire une application linéaire bijective de $E$ dans $E$) est appelé automorphisme de $E$. L’ensemble des automorphismes de $E$ est noté $GL(E)$ ou $\operatorname{Aut}(E)$.
+@4p16|p|Proposition 4.16 : soient $F$ et $G$ deux sous-espaces vectoriels d’un $\mathbb{K}$-espace vectoriel $E$. Démontrer que $F \cap G$ est un sous-espace vectoriel de $E$.¦Passons à la preuve : soient $F$ et $G$ deux sous-espaces vectoriels de $E$. Il y a trois points à vérifier :
+• $0_E \in F$, $0_E \in G$ car $F$ et $G$ sont des sous-espaces vectoriels de $E$ ; donc $0_E \in F \cap G$.
+• Montrons que $F \cap G$ est stable par addition :
+Soient $u$ et $v$ deux vecteurs de $F \cap G$. Comme $F$ est un sous-espace vectoriel, alors $u, v \in F$ implique $u + v \in F$. De même $u, v \in G$ implique $u + v \in G$. Donc $u + v \in F \cap G$.
+• Montrons que $F \cap G$ est stable par multiplication par un scalaire.
+Soient $u \in F \cap G$ et $\lambda \in \mathbb{K}$. Comme $F$ est un sous-espace vectoriel, alors $u \in F$ implique $\lambda u \in F$. De même $u \in G$ implique $\lambda u \in G$. Donc $\lambda u \in F \cap G$.
+Ainsi $F \cap G$ est un sous-espace vectoriel de $E$.
+@4p24|p|Proposition 4.24 : démontrer que $F$ et $G$ sont supplémentaires dans $E$ si et seulement si tout élément de $E$ s’écrit d’une manière unique comme la somme d’un élément de $F$ et d’un élément de $G$.¦• Supposons $E = F \oplus G$ et montrons que tout élément $u \in E$ se décompose de manière unique.
+Soient donc $u = v + w$ et $u = v' + w'$ avec $v, v' \in F$ et $w, w' \in G$. On a alors $v + w = v' + w'$, donc $v - v' = w' - w$. Comme $F$ est un sous-espace vectoriel alors $v - v' \in F$, mais d’autre part $G$ est aussi un sous-espace vectoriel donc $w' - w \in G$. Conclusion : $v - v' = w' - w \in F \cap G$.
+Mais par définition d’espaces supplémentaires $F \cap G = \{0_E\}$, donc $v - v' = 0_E$ et aussi $w' - w = 0_E$. On en déduit $v = v'$ et $w = w'$, ce qu’il fallait démontrer.
+• Supposons que tout $u \in E$ se décompose de manière unique et montrons $E = F \oplus G$.
+– Montrons $F \cap G = \{0_E\}$. Si $u \in F \cap G$, il peut s’écrire des deux manières suivantes comme somme d’un élément de $F$ et d’un élément de $G$ :
+$u = 0_E + u$ et $u = u + 0_E$.
+Par l’unicité de la décomposition, $u = 0_E$.
+– Montrons $F + G = E$. Il n’y a rien à prouver, car par hypothèse tout élément $u$ se décompose en $u = v + w$, avec $v \in F$ et $w \in G$.
+@4p38|p|Théorème 4.38 : soit $\mathcal{B} = (v_1, v_2, \dots, v_n)$ une base d’un $\mathbb{K}$-espace vectoriel $E$. Démontrer que tout $u \in E$ s’écrit de façon unique $u = \lambda_1 v_1 + \cdots + \lambda_n v_n$ avec $\lambda_1, \dots, \lambda_n \in \mathbb{K}$.¦• Par définition, $\mathcal{B}$ est une famille génératrice de $E$, donc pour tout $v \in E$ il existe $\lambda_1, \dots, \lambda_n \in \mathbb{K}$ tels que $v = \lambda_1 v_1 + \lambda_2 v_2 + \cdots + \lambda_n v_n$. Cela prouve la partie existence.
+• Il reste à montrer l’unicité des $\lambda_1, \lambda_2, \dots, \lambda_n$. Soient $\mu_1, \mu_2, \dots, \mu_n \in \mathbb{K}$ d’autres scalaires tels que $v = \mu_1 v_1 + \mu_2 v_2 + \cdots + \mu_n v_n$. Alors, par différence on a : $(\lambda_1 - \mu_1)v_1 + (\lambda_2 - \mu_2)v_2 + \cdots + (\lambda_n - \mu_n)v_n = 0$. Comme $\mathcal{B} = \{v_1, \dots, v_n\}$ est une famille libre, ceci implique $\lambda_1 - \mu_1 = 0,\ \lambda_2 - \mu_2 = 0,\ \dots,\ \lambda_n - \mu_n = 0$ et donc $\lambda_1 = \mu_1,\ \lambda_2 = \mu_2,\ \dots,\ \lambda_n = \mu_n$.
+@4p52|p|Proposition 4.52 : soient $E$ et $F$ deux $\mathbb{K}$-espaces vectoriels et $f$ une application linéaire de $E$ dans $F$. Démontrer que $\operatorname{Ker}(f)$ est un sous-espace vectoriel de $E$.¦$\operatorname{Ker}(f)$ est non vide car $f(0_E) = 0_F$ donc $0_E \in \operatorname{Ker}(f)$. Soient $x_1, x_2 \in \operatorname{Ker}(f)$ et $\lambda, \mu \in \mathbb{K}$. Montrons que $\lambda x_1 + \mu x_2$ est un élément de $\operatorname{Ker}(f)$. On a, en utilisant la linéarité de $f$ et le fait que $x_1$ et $x_2$ sont des éléments de $\operatorname{Ker}(f)$ :
+$f(\lambda x_1 + \mu x_2) = \lambda f(x_1) + \mu f(x_2) = \lambda 0_F + \mu 0_F = 0_F$.
+@4p54|p|Théorème 4.54 : soient $E$ et $F$ deux $\mathbb{K}$-espaces vectoriels et $f$ une application linéaire de $E$ dans $F$. Démontrer que $f$ est injective si et seulement si $\operatorname{Ker}(f) = \{0_E\}$.¦• Supposons que $f$ soit injective et montrons que $\operatorname{Ker}(f) = \{0_E\}$. Soit $x$ un élément de $\operatorname{Ker}(f)$. On a $f(x) = 0_F$. Or, comme $f$ est linéaire, on a aussi $f(0_E) = 0_F$. De l’égalité $f(x) = f(0_E)$, on déduit $x = 0_E$ car $f$ est injective. Donc $\operatorname{Ker}(f) = \{0_E\}$.
+• Réciproquement, supposons maintenant que $\operatorname{Ker}(f) = \{0_E\}$. Soient $x$ et $y$ deux éléments de $E$ tels que $f(x) = f(y)$. On a donc $f(x) - f(y) = 0_F$. Comme $f$ est linéaire, on en déduit $f(x - y) = 0_F$, c’est-à-dire $x - y$ est un élément de $\operatorname{Ker}(f)$. Donc $x - y = 0_E$, soit $x = y$.
+@4p61|p|Proposition 4.61 : soient $E, F, G$ trois $\mathbb{K}$-espaces vectoriels, $f$ une application linéaire de $E$ dans $F$ et $g$ une application linéaire de $F$ dans $G$. Démontrer que $g \circ f$ est une application linéaire de $E$ dans $G$.¦Soient $u$ et $v$ deux vecteurs de $E$, et $\alpha$ et $\beta$ deux éléments de $\mathbb{K}$. Alors :
+$(g \circ f)(\alpha u + \beta v) = g(f(\alpha u + \beta v))$ (définition de $g \circ f$)
+$= g(\alpha f(u) + \beta f(v))$ (linéarité de $f$)
+$= \alpha g(f(u)) + \beta g(f(v))$ (linéarité de $g$)
+$= \alpha (g \circ f)(u) + \beta (g \circ f)(v)$ (définition de $g \circ f$)
+@4p64|p|Théorème 4.64 : soient $E$ et $F$ deux $\mathbb{K}$-espaces vectoriels et $f \in \mathcal{L}(E, F)$. Démontrer que $f$ est bijective si et seulement si $\operatorname{Ker}(f) = \{0_E\}$ et $\operatorname{Im}(f) = F$.¦On sait que $f$ est injective si et seulement si $\operatorname{Ker}(f) = \{0_E\}$. De même $f$ est surjective si et seulement si $\operatorname{Im}(f) = F$.
+`);
+add(C4,String.raw`
+@4d34|d|Définition 4.34 : droite vectorielle, plan vectoriel.¦On appelle droite vectorielle un sous espace vectoriel de la forme $\mathbb{K} \cdot u = \operatorname{Vect}(u)$ avec $u \neq 0$.
+On appelle plan vectoriel un sous espace vectoriel de la forme $\operatorname{Vect}(u, v)$, la famille $(u, v)$ étant libre.
+@4d48|d|Définition 4.48 : image d’une application linéaire.¦Soit $f : E \longrightarrow F$ une application linéaire. $f(E)$ s’appelle l’image de l’application linéaire $f$ et est noté $\operatorname{Im}(f)$.
+@4p12|p|Proposition 4.12 : soit $F$ un sous-espace vectoriel d’un espace vectoriel $E$. Démontrer que $0_E \in F$ (et donc que $F$ est non vide).¦Par définition d’un sous-espace vectoriel, il existe un élément neutre $0_F \in F \subset E$. Par ailleurs, $0 \cdot 0_F = 0_E$ par la multiplication par un scalaire dans $E$. Par restriction à $F$ on a aussi $0 \cdot 0_F = 0_F$. Donc $0_F = 0_E$, d’où $0_E \in F$ et $F$ est non vide.
+@4p20|p|Proposition 4.20 : soient $F$ et $G$ deux sous-espaces vectoriels du $\mathbb{K}$-espace vectoriel $E$. Démontrer que $F + G$ est un sous-espace vectoriel de $E$, et que c’est le plus petit sous-espace vectoriel contenant à la fois $F$ et $G$.¦1. Montrons que $F + G$ est un sous-espace vectoriel.
+• $0_E \in F$, $0_E \in G$, donc $0_E = 0_E + 0_E \in F + G$.
+• Soient $w$ et $w'$ des éléments de $F + G$. Comme $w$ est dans $F + G$, il existe $u$ dans $F$ et $v$ dans $G$ tels que $w = u + v$. Comme $w'$ est dans $F + G$, il existe $u'$ dans $F$ et $v'$ dans $G$ tels que $w' = u' + v'$. Alors $w + w' = (u + v) + (u' + v') = (u + u') + (v + v') \in F + G$, car $u + u' \in F$ et $v + v' \in G$.
+• Soit $w$ un élément de $F + G$ et $\lambda \in \mathbb{K}$. Il existe $u$ dans $F$ et $v$ dans $G$ tels que $w = u + v$. Alors $\lambda w = \lambda(u + v) = (\lambda u) + (\lambda v) \in F + G$, car $\lambda u \in F$ et $\lambda v \in G$.
+2. • L’ensemble $F + G$ contient $F$ et contient $G$ : en effet tout élément $u$ de $F$ s’écrit $u = u + 0$ avec $u$ appartenant à $F$ et $0$ appartenant à $G$ (puisque $G$ est un sous-espace vectoriel), donc $u$ appartient à $F + G$. De même pour un élément de $G$.
+• Si $H$ est un sous-espace vectoriel contenant $F$ et $G$, alors montrons que $F + G \subset H$. C’est clair : si $u \in F$ alors en particulier $u \in H$ (car $F \subset H$), de même si $v \in G$ alors $v \in H$. Comme $H$ est un sous-espace vectoriel, alors $u + v \in H$.
+@4p26|p|Théorème 4.26 : soit $\{v_1, \dots, v_n\}$ un ensemble fini de vecteurs d’un $\mathbb{K}$-espace vectoriel $E$. Démontrer que l’ensemble $F$ des combinaisons linéaires des $v_i$ est un sous-espace vectoriel de $E$, et que c’est le plus petit (au sens de l’inclusion) contenant $v_1, \dots, v_n$.¦1. On appelle $F$ l’ensemble des combinaisons linéaires des vecteurs $\{v_1, \dots, v_n\}$.
+(a) $0_E \in F$ car $F$ contient la combinaison linéaire particulière $0v_1 + \cdots + 0v_n$.
+(b) Si $u, v \in F$ alors il existe $\lambda_1, \dots, \lambda_n \in \mathbb{K}$ tels que $u = \lambda_1 v_1 + \cdots + \lambda_n v_n$ et $\mu_1, \dots, \mu_n \in \mathbb{K}$ tels que $v = \mu_1 v_1 + \cdots + \mu_n v_n$. On en déduit que $u + v = (\lambda_1 + \mu_1)v_1 + \cdots + (\lambda_n + \mu_n)v_n$ appartient bien à $F$.
+(c) De même, $\lambda \cdot u = (\lambda\lambda_1)v_1 + \cdots + (\lambda\lambda_n)v_n \in F$.
+Conclusion : $F$ est un sous-espace vectoriel.
+2. Si $G$ est un sous-espace vectoriel contenant $\{v_1, \dots, v_n\}$, alors il est stable par combinaison linéaire ; il contient donc toute combinaison linéaire des vecteurs $\{v_1, \dots, v_n\}$. Par conséquent $F$ est inclus dans $G$ : $F$ est le plus petit sous-espace (au sens de l’inclusion) contenant $\{v_1, \dots, v_n\}$.
+@4p56|p|Lemme 4.56 : soient $F$ et $G$ deux sous-espaces supplémentaires de $E$ et $p$ la projection sur $F$ parallèlement à $G$. Démontrer que $\operatorname{Ker}(p) = G$ et $\operatorname{Im}(p) = F$.¦Un vecteur $u$ de $E$ s’écrit d’une manière unique $u = v + w$ avec $v \in F$ et $w \in G$ et par définition $p(u) = v$.
+• $\operatorname{Ker}(p) = G$ : le noyau de $p$ est l’ensemble des vecteurs $u$ de $E$ tels que $v = 0$, c’est donc $G$ par unicité de l’écriture $u = v + w$.
+• $\operatorname{Im}(p) = F$. Il est immédiat que $\operatorname{Im}(p) \subset F$. Réciproquement, si $u \in F$ alors $p(u) = u$, donc $F \subset \operatorname{Im}(p)$.
+@4p65|p|Proposition 4.65 : soient $E$ et $F$ deux $\mathbb{K}$-espaces vectoriels. Démontrer que si $f$ est un isomorphisme de $E$ sur $F$, alors $f^{-1}$ est un isomorphisme de $F$ sur $E$.¦Comme $f$ est une application bijective de $E$ sur $F$, alors $f^{-1}$ est une application bijective de $F$ sur $E$. Il reste donc à prouver que $f^{-1}$ est bien linéaire. Soient $u'$ et $v'$ deux vecteurs de $F$ et soient $\alpha$ et $\beta$ deux éléments de $\mathbb{K}$. On pose $f^{-1}(u') = u$ et $f^{-1}(v') = v$, et on a alors $f(u) = u'$ et $f(v) = v'$. Comme $f$ est linéaire, on a
+$f^{-1}(\alpha u' + \beta v') = f^{-1}(\alpha f(u) + \beta f(v))$ $= f^{-1}(f(\alpha u + \beta v))$ $= \alpha u + \beta v$
+car $f^{-1} \circ f = \mathrm{id}_E$ (où $\mathrm{id}_E$ désigne l’application identité de $E$ dans $E$). Ainsi
+$f^{-1}(\alpha u' + \beta v') = \alpha f^{-1}(u') + \beta f^{-1}(v')$,
+et $f^{-1}$ est donc linéaire.
+`);
+add(C6,String.raw`
+@6p24|p|Théorème 6.24 (théorème des quatre dimensions) : soient $E$ un espace vectoriel de dimension finie et $F$, $G$ des sous-espaces vectoriels de $E$. Démontrer que $\dim(F + G) = \dim F + \dim G - \dim(F \cap G)$.¦• Notez l’analogie de la formule avec la formule pour les ensembles finis : $\operatorname{Card}(A \cup B) = \operatorname{Card} A + \operatorname{Card} B - \operatorname{Card}(A \cap B)$.
+• Nous allons partir d’une base $\mathcal{B}_{F \cap G} = \{u_1, \dots, u_p\}$ de $F \cap G$. On commence par compléter $\mathcal{B}_{F \cap G}$ en une base $\mathcal{B}_F = \{u_1, \dots, u_p, v_{p+1}, \dots, v_q\}$ de $F$. On complète ensuite $\mathcal{B}_{F \cap G}$ en une base $\mathcal{B}_G = \{u_1, \dots, u_p, w_{p+1}, \dots, w_r\}$ de $G$.
+• Nous allons maintenant montrer que la famille $\{u_1, \dots, u_p, v_{p+1}, \dots, v_q, w_{p+1}, \dots, w_r\}$ est une base de $F + G$. Il est tout d’abord clair que c’est une famille génératrice de $F + G$ (car $\mathcal{B}_F$ est une famille génératrice de $F$ et $\mathcal{B}_G$ est une famille génératrice de $G$).
+• Montrons que cette famille est libre. Soit une combinaison linéaire nulle :
+$\displaystyle\sum_{i=1}^{p} \alpha_i u_i + \sum_{j=p+1}^{q} \beta_j v_j + \sum_{k=p+1}^{r} \gamma_k w_k = 0$ (III.0.1)
+On pose $u = \displaystyle\sum_{i=1}^{p} \alpha_i u_i$, $v = \displaystyle\sum_{j=p+1}^{q} \beta_j v_j$, $w = \displaystyle\sum_{k=p+1}^{r} \gamma_k w_k$. Alors d’une part $u + v \in F$ (car $\mathcal{B}_F$ est une base de $F$) mais comme l’équation (III.0.1) équivaut à $u + v + w = 0$, alors $u + v = -w \in G$ (car $w \in G$). Maintenant $u + v \in F \cap G$ et aussi bien sûr $u \in F \cap G$, donc $v = \displaystyle\sum_{j=p+1}^{q} \beta_j v_j \in F \cap G$. Cela implique $\beta_j = 0$ pour tout $j$ (car les $\{v_j\}$ complètent la base de $F \cap G$).
+La combinaison linéaire nulle (III.0.1) devient $\displaystyle\sum_{i=1}^{p} \alpha_i u_i + \sum_{k=p+1}^{r} \gamma_k w_k = 0$. Or $\mathcal{B}_G$ est une base de $G$, donc $\alpha_i = 0$ et $\gamma_k = 0$ pour tout $i, k$. Ainsi $\mathcal{B}_{F+G} = \{u_1, \dots, u_p, v_{p+1}, \dots, v_q, w_{p+1}, \dots, w_r\}$ est une base de $F + G$.
+• Il ne reste plus qu’à compter le nombre de vecteurs de chaque base : $\dim F \cap G = \operatorname{Card} \mathcal{B}_{F \cap G} = p$, $\dim F = \operatorname{Card} \mathcal{B}_F = q$, $\dim G = \operatorname{Card} \mathcal{B}_G = r$, $\dim(F + G) = \operatorname{Card} \mathcal{B}_{F+G} = q + r - p$. Ce qui prouve bien $\dim(F + G) = \dim F + \dim G - \dim(F \cap G)$.
+`);
+const nz=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
+const hit=x=>(F=='all'||x.t==F)&&nz(Q).split(/\s+/).filter(Boolean).every(w=>nz(x.q+' '+x.a+' '+x.ch+' '+(x.t=='d'?'définition':'démonstration')).includes(w));
+const num=x=>parseInt(x.id.slice(x.id.search(/[dp]/)+1))||0,key=x=>parseInt(x.ch.replace(/\D/g,''))*1000+num(x);
+const res=()=>{const g={};D.filter(hit).sort((a,b)=>key(a)-key(b)).forEach(x=>(g[x.ch]=g[x.ch]||[]).push(x));let h='';for(const c in g)h+=`<h2>${c}</h2>`+g[c].map(x=>`<details class="c" data-i="${x.id}"><summary>${tag(x)}<span class="mu">${st(x.id)}</span><br>${fm(x.q)}</summary><div class="ans"></div></details>`).join('');return h||'<p class="mu">Aucun résultat.</p>'};
+const lst2=()=>`<input id="sq" type="search" placeholder="Rechercher un mot, un numéro, un chapitre…" value="${esc(Q).replace(/"/g,'&quot;')}"><div class="bs">${[['all','Tout'],['d','Définitions'],['p','Démonstrations']].map(([k,l])=>`<button data-a="f" data-i="${k}" class="${F==k?'on':''}">${l}</button>`).join('')}</div><div id="res">${res()}</div>`;
+document.addEventListener('input',e=>{if(e.target.id=='sq'){Q=e.target.value;$('res').innerHTML=res()}});
+document.addEventListener('toggle',e=>{const d=e.target;if(d.tagName!='DETAILS'||!d.open||!d.dataset.i)return;const x=D.find(y=>y.id==d.dataset.i),a=d.querySelector('.ans');if(x&&a&&!a.innerHTML)a.innerHTML=fm(x.a)+(AP[x.id]?`<p class="mu">Application</p>${fm(AP[x.id].s)}
+<p class="mu">Corrigé</p>${fm(AP[x.id].c)}`:'')+(x.n?`<p class="wa">⚠ ${fm(x.n)}</p>`:'')},true);
+add(C6,String.raw`
+@6p18|p|Proposition 6.18 : soit $F$ un sous-espace vectoriel d’un $\mathbb{K}$-espace vectoriel $E$ de dimension finie. Démontrer que $F$ est de dimension finie, que $\dim(F) \leqslant \dim(E)$, et que $\dim(F) = \dim(E)$ si et seulement si $F = E$.¦• Soit $E$ un espace vectoriel de dimension $n$ et soit $F$ un sous-espace vectoriel de $E$. Si $F = \{0\}$ il n’y a rien à montrer. On suppose donc $F \neq \{0\}$ et soit $v$ un élément non nul de $F$. La famille $\{v\}$ est une famille libre de $F$, donc $F$ contient des familles libres. Toute famille libre d’éléments de $F$ étant une famille libre d’éléments de $E$ (voir la définition des familles libres), alors comme $E$ est de dimension $n$, toutes les familles libres de $F$ ont au plus $n$ éléments.
+• On considère l’ensemble $K$ des entiers $k$ tels qu’il existe une famille libre de $F$ ayant $k$ éléments :
+$K = \{k \in \mathbb{N} \mid \exists \{v_1, v_2, \dots, v_k\} \subset F \text{ et } \{v_1, v_2, \dots, v_k\} \text{ est une famille libre de } F\}$
+Cet ensemble $K$ est non vide (car $1 \in K$) ; $K$ est un sous-ensemble borné de $\mathbb{N}$ (puisque tout élément de $K$ est compris entre $1$ et $n$) donc $K$ admet un maximum. Notons $p$ ce maximum et soit $\{v_1, v_2, \dots, v_p\}$ une famille libre de $F$ ayant $p$ éléments.
+• Montrons que $\{v_1, v_2, \dots, v_p\}$ est aussi génératrice de $F$. Par l’absurde, s’il existe $w$ un élément de $F$ qui n’est pas dans $\operatorname{Vect}(v_1, \dots, v_p)$, alors la famille $\{v_1, \dots, v_p, w\}$ ne peut pas être libre (sinon $p$ ne serait pas le maximum de $K$). La famille $\{v_1, \dots, v_p, w\}$ est donc liée, mais alors la relation de dépendance linéaire implique que $w \in \operatorname{Vect}(v_1, \dots, v_p)$, ce qui est une contradiction.
+Conclusion : $(v_1, \dots, v_p)$ est une famille libre et génératrice, donc est une base de $F$.
+• On a ainsi démontré simultanément que :
+– $F$ est de dimension finie (puisque $(v_1, v_2, \dots, v_p)$ est une base de $F$).
+– Ainsi $\dim F = p$, donc $\dim F \leqslant \dim E$ (puisque toute famille libre de $F$ a au plus $n$ éléments).
+– De plus, lorsque $p = n$, le $p$-uplet $(v_1, v_2, \dots, v_p)$, qui est une base de $F$, est aussi une base de $E$ (car $\{v_1, v_2, \dots, v_p\}$ est alors une famille libre de $E$ ayant exactement $n$ éléments, donc est une base de $E$). Tout élément de $E$ s’écrit comme une combinaison linéaire de $v_1, v_2, \dots, v_p$, d’où $E = F$.
+`);
+add(C4,String.raw`
+@4p60|p|Proposition 4.60 : démontrer que l’ensemble $\mathcal{L}(E, F)$ des applications linéaires entre deux $\mathbb{K}$-espaces vectoriels $E$ et $F$, muni de l’addition et de la multiplication par un scalaire, est un $\mathbb{K}$-espace vectoriel.¦L’ensemble $\mathcal{L}(E, F)$ est inclus dans le $\mathbb{K}$-espace vectoriel $\mathcal{F}(E, F)$. Pour montrer que $\mathcal{L}(E, F)$ est un $\mathbb{K}$-espace vectoriel, il suffit donc de montrer que $\mathcal{L}(E, F)$ est un sous-espace vectoriel de $\mathcal{F}(E, F)$ :
+• Tout d’abord, l’application nulle appartient à $\mathcal{L}(E, F)$. Donc $\mathcal{L}(E, F) \neq \emptyset$.
+• Soient $f, g \in \mathcal{L}(E, F)$, et montrons que $f + g$ est linéaire. Pour tous vecteurs $u$ et $v$ de $E$ et pour tous scalaires $\alpha, \beta$ de $\mathbb{K}$,
+$(f + g)(\alpha u + \beta v) = f(\alpha u + \beta v) + g(\alpha u + \beta v)$ (définition de $f + g$)
+$= \alpha f(u) + \beta f(v) + \alpha g(u) + \beta g(v)$ (linéarité de $f$ et de $g$)
+$= \alpha (f(u) + g(u)) + \beta (f(v) + g(v))$ (propriétés des lois de $F$)
+$= \alpha (f + g)(u) + \beta (f + g)(v)$ (définition de $f + g$)
+$f + g$ est donc linéaire et $\mathcal{L}(E, F)$ est stable pour l’addition.
+• Soient $f \in \mathcal{L}(E, F)$, $\lambda \in \mathbb{K}$, et montrons que $\lambda f$ est linéaire.
+$(\lambda f)(\alpha u + \beta v) = \lambda f(\alpha u + \beta v)$ (définition de $\lambda f$)
+$= \lambda (\alpha f(u) + \beta f(v))$ (linéarité de $f$)
+$= \alpha \lambda f(u) + \beta \lambda f(v)$ (propriétés des lois de $F$)
+$= \alpha (\lambda f)(u) + \beta (\lambda f)(v)$ (définition de $\lambda f$)
+$\lambda f$ est donc linéaire et $\mathcal{L}(E, F)$ est stable pour la loi externe.
+$\mathcal{L}(E, F)$ est donc un sous-espace vectoriel de $\mathcal{F}(E, F)$. En particulier, $\mathcal{L}(E)$ est un sous-espace vectoriel de $\mathcal{F}(E, E)$.
+`);
+add(C2,String.raw`
+@2p12|p|Proposition 2.12 : soient $A$ et $B$ deux points d’affixes $z_A$ et $z_B$. Démontrer que le vecteur $\overrightarrow{AB}$ a pour affixe $z_B - z_A$ et que le milieu de $[AB]$ a pour affixe $\dfrac{z_A + z_B}{2}$.¦Soient $A(x_A, y_A)$ et $B(x_B, y_B)$ deux points du plan $(O ; \vec{u}, \vec{v})$, d’affixes respectives $z_A = x_A + iy_A$ et $z_B = x_B + iy_B$.
+Les coordonnées du vecteur $\overrightarrow{AB}$ sont $\begin{pmatrix} x_B - x_A \\ y_B - y_A \end{pmatrix}$ et celles du milieu $M$ de $[AB]$ sont $M\left(\dfrac{x_A + x_B}{2}, \dfrac{y_A + y_B}{2}\right)$.
+On conclut en utilisant à nouveau la définition de l’affixe et les règles de calcul.
+On raisonne de même pour la somme de deux vecteurs, pour la linéarité ou pour le barycentre.
+`);
+add(C3,String.raw`
+@3d42|d|Définition 3.42 : repère de l’espace.¦Un repère $(O, \vec{i}, \vec{j}, \vec{k})$ est la donnée de $O \in \mathcal{E}$ et d’une base $(\vec{i}, \vec{j}, \vec{k})$ de $E$.
+@3d44|d|Définition 3.44 : produit scalaire canonique sur $\R^3$.¦Soient $\vec{u} = \begin{pmatrix} x \\ y \\ z \end{pmatrix}$, $\vec{v} = \begin{pmatrix} x' \\ y' \\ z' \end{pmatrix}$ deux vecteurs de l’espace vectoriel $\R^3$. Alors le produit scalaire canonique sur $\R^3$ est $\langle \vec{u} ; \vec{v} \rangle = xx' + yy' + zz'$.
+@3d45|d|Définition 3.45 : repère orthogonal, repère orthonormé de l’espace.¦Le repère est dit orthogonal si la base $(\vec{i} ; \vec{j} ; \vec{k})$ est orthogonale, et orthonormé si la base $(\vec{i} ; \vec{j} ; \vec{k})$ est orthonormée pour le produit scalaire.
+`);
+add(C1,String.raw`
+@1d11|d|Définition 1.11 : équation, résoudre une équation.¦Une équation est une égalité qui contient une ou plusieurs variables, dites inconnues.
+Résoudre une équation $(E)$ d’inconnue $x \in M$, c’est trouver un ensemble $S \subset M$ (dit ensemble de solutions) tel que
+$\forall x \in M$, « $x$ vérifie $(E)$ $\Longleftrightarrow$ $x \in S$ »
+@1d13|d|Définition 1.13 : décrire un ensemble par extension ou par compréhension.¦On peut décrire un ensemble par
+• extension : en listant ses éléments entre accolades : $E = \{0 ; e ; -3\}$, $E' = \{\text{rouge}, \text{poire}\}$
+• compréhension : comme la partie d’un ensemble dotée d’une propriété :
+$S = \{x \in \mathbb{Q} \text{ tel que } x^2 < 2\}$ $= \{x \in \mathbb{Q}, x^2 < 2\}$ $= \{x \in \mathbb{Q} \mid x^2 < 2\}$.
+`);
+add(C2,String.raw`
+@2p27|p|Proposition 2.27 : démontrer que pour tous $\theta, \theta' \in \R$ : 1) $e^{i0} = 1$, $e^{i\pi/2} = i$ ; 2) $e^{i(\theta + \theta')} = e^{i\theta}e^{i\theta'}$ ; 3) $\overline{e^{i\theta}} = e^{-i\theta}$ ; 4) $\dfrac{1}{e^{i\theta}} = e^{-i\theta}$ ; 5) $\dfrac{e^{i\theta}}{e^{i\theta'}} = e^{i(\theta - \theta')}$ ; 6) $(e^{i\theta})^n = e^{in\theta}$ pour tout $n \in \mathbb{Z}$ ; 7) $|e^{i\theta}| = 1$ ; 8) $e^{i\theta} = e^{i\theta'} \Leftrightarrow \theta = \theta' + 2k\pi$ (pour $k \in \mathbb{Z}$). On a aussi la relation $e^{i\pi} = -1$.¦On a déjà obtenu 2). Les égalités de 1) ainsi que la dernière relation $e^{i\pi} = -1$ s’obtiennent par calcul direct sur les $\cos$ et $\sin$. 7) découle directement de la définition et des remarques précédentes.
+Pour 3), on utilise la définition : $\overline{e^{i\theta}} = \cos(\theta) - i\sin(\theta) = e^{-i\theta}$ par parité du $\cos$ et imparité du $\sin$.
+La relation 4) est une conséquence de 2). Les relations 2) et 4) ensemble donnent immédiatement 5). Enfin 6) se montre par récurrence à partir de 3) à rédiger à la maison !
+Pour 8), grâce à 2) (ou 5)), il suffit de montrer que $e^{i\theta} = 1$ si et seulement si $\theta = 2k\pi$ pour un certain $k \in \mathbb{Z}$. On a :
+$e^{i\theta} = 1 \Leftrightarrow (\cos(\theta) = 1 \text{ et } \sin(\theta) = 0) \Leftrightarrow \exists k \in \mathbb{Z} \text{ tel que } \theta = 2k\pi$
+`);
+add(C3,String.raw`
+@3d46|d|Définition 3.46 : sens direct d’un plan de l’espace.¦Si on se donne un plan $\mathcal{P}$ et un vecteur $\overrightarrow{AB}$ non contenu dans ce plan, le sens direct du plan $\mathcal{P}$ est le sens trigonométrique si on regarde le plan depuis le point $B$, extrémité du vecteur extérieur.
+@3d56|d|Définition 3.56 : représentation paramétrique d’un plan.¦Le plan affine $\mathcal{P} = \mathcal{P}_{A, \vec{u}, \vec{v}}$ passant par $A(x_A, y_A, z_A)$ et dirigé par $\vec{u} = \begin{pmatrix} x_u \\ y_u \\ z_u \end{pmatrix}$ et $\vec{v} = \begin{pmatrix} x_v \\ y_v \\ z_v \end{pmatrix}$ est l’ensemble des points $M \in \R^3$ défini par :
+$\mathcal{P}_{A, \vec{u}, \vec{v}} = \left\{M \in \R^3 \text{ tel que } \overrightarrow{AM} \in \operatorname{Vect}(\vec{u}, \vec{v})\right\}$
+$= \left\{M \in \R^3 \text{ tel que } \overrightarrow{AM} = \lambda\vec{u} + \mu\vec{v} \text{ avec } \lambda, \mu \in \R\right\}$
+$= \left\{M = \begin{pmatrix} x \\ y \\ z \end{pmatrix} \in \R^3 \text{ tel que } \begin{cases} x = x_A + t_1 x_u + t_2 x_v \\ y = y_A + t_1 y_u + t_2 y_v \\ z = z_A + t_1 z_u + t_2 z_v \end{cases} (t_1, t_2) \in \R^2\right\}$
+`);
+add(C4,String.raw`
+@4d8|d|Définition 4.8 : famille de vecteurs.¦Une famille de vecteurs de $E$ est un $n$-uplet $(v_1, \dots, v_n)$ de vecteurs de $E$ (pour $n$ un certain entier).
+@4d39|d|Définition 4.39 : base canonique de $\mathbb{K}^n$.¦Dans $\mathbb{K}^n$ on dispose de la base canonique
+$e_1 = (1, 0, \dots, 0),\ e_2 = (0, 1, 0, \dots, 0),\ \cdots,\ e_n = (0, \dots, 0, 1)$
+@4d40|d|Définition 4.40 : base canonique de $\mathbb{K}_n[X]$.¦La famille $(1, X, X^2, \dots, X^n)$ forme une base de $\mathbb{K}_n[X]$.
+@4d59|d|Définition 4.59 : lois sur l’ensemble $\mathcal{F}(E, F)$ des applications de $E$ dans $F$.¦Soient $E$ et $F$ deux $\mathbb{K}$-espaces vectoriels. L’ensemble des applications de $E$ dans $F$, noté $\mathcal{F}(E, F)$, peut être muni d’une loi de composition interne $+$ et d’une loi de composition externe, définies de la façon suivante : $f, g$ étant deux éléments de $\mathcal{F}(E, F)$, et $\lambda$ étant un élément de $\mathbb{K}$, pour tout vecteur $u$ de $E$,
+$(f + g)(u) = f(u) + g(u)$ et $(\lambda \cdot f)(u) = \lambda f(u)$.
+@4p49|p|Proposition 4.49 : soit $f : E \longrightarrow F$ une application linéaire. Démontrer que si $E'$ est un sous-espace vectoriel de $E$, alors $f(E')$ est un sous-espace vectoriel de $F$ ; en particulier $\operatorname{Im}(f)$ en est un ; et que si $(e_1, \dots, e_n)$ est une base de $E$ alors $\operatorname{Im}(f) = \operatorname{Vect}(f(e_1), \dots, f(e_n))$.¦Tout d’abord, comme $0_E \in E'$ alors $0_F = f(0_E) \in f(E')$.
+Ensuite, pour tout couple $(y_1, y_2)$ d’éléments de $f(E')$ et pour tout scalaire $\lambda$ on a $x_1$ et $x_2$ dans $E'$ avec $f(x_1) = y_1$ et $f(x_2) = y_2$. Comme $f$ est linéaire, on a
+$y_1 + y_2 = f(x_1) + f(x_2) = f(x_1 + x_2)$, $\lambda y_1 = \lambda f(x_1) = f(\lambda x_1)$.
+Donc $y_1 + y_2 = f(z)$ pour $z = x_1 + x_2$ et $\lambda y_1 = f(z')$ avec $z' = \lambda x_1$, où $z, z' \in E'$.
+Pour le dernier point, on fixe $y \in \operatorname{Im}(f)$ et un $x \in E$ tel que $y = f(x)$. De là, on écrit $x = \lambda_1 e_1 + \cdots + \lambda_n e_n$ et on applique $f$.
+`);
+add(C6,String.raw`
+@6p27|p|Théorème 6.27 : soient $E$ un $\mathbb{K}$-espace vectoriel de dimension finie et $F$, $G$ deux sous-espaces vectoriels tels que $\dim(F) + \dim(G) = \dim(E)$. Démontrer que (i) $F \cap G = \{0_E\}$ entraîne (iii) $F \oplus G = E$, et que (iii) entraîne (i) et (ii) $F + G = E$.¦(iii) $\Rightarrow$ (i) et (iii) $\Rightarrow$ (ii) : par définition de deux espaces supplémentaires.
+(i) $\Rightarrow$ (iii) On suppose que $F \cap G = \{0_E\}$. Il faut montrer que $F + G = E$. On a clairement $F + G \subset E$. Comme $E$ est de dimension finie, il suffit donc de montrer que $\dim(F + G) = \dim(E)$. On a
+$\dim(F + G) = \dim(F) + \dim(G) - \dim(F \cap G)$ $= \dim(F) + \dim(G)$ $= \dim(E)$
+La dernière égalité découlant de l’hypothèse du théorème, l’avant dernière de l’hypothèse $F \cap G = \{0_E\}$.
+@6p28|p|Théorème 6.28 : soient $E$ un $\mathbb{K}$-espace vectoriel de dimension finie, $F$ un espace vectoriel, $\mathcal{B} = (e_1, \dots, e_n)$ une base de $E$ et $(f_1, \dots, f_n)$ une famille de vecteurs de $F$. Démontrer qu’il existe une unique application linéaire $f \in \mathcal{L}(E, F)$ telle que $\forall i,\ f_i = f(e_i)$, et que $f$ est injective si et seulement si $(f_1, \dots, f_n)$ est libre.¦Existence : On suppose la base $\mathcal{B} = (e_1, \dots, e_n)$ ainsi que la famille $(f_1, \dots, f_n)$ données.
+On écrit, pour $u \in E$, $u = \lambda_1 e_1 + \cdots + \lambda_n e_n$ avec $\lambda_i \in \mathbb{K}$ et on pose $f(u) = \lambda_1 f_1 + \cdots + \lambda_n f_n$.
+Tout d’abord, par unicité des $\lambda_i$, $f$ est une application de $E$ dans $F$ bien définie. Il faut encore montrer que $f$ est linéaire.
+• Soient $u, v \in E$. Il faut montrer que $f(u + v) = f(u) + f(v)$. On écrit $u = \displaystyle\sum_{i=1}^{n} \lambda_i e_i$ et $v = \displaystyle\sum_{i=1}^{n} \mu_i e_i$ avec $\lambda_i$ et $\mu_i$ des éléments de $\mathbb{K}$. On a
+$u + v = \displaystyle\sum_{i=1}^{n} \lambda_i e_i + \sum_{i=1}^{n} \mu_i e_i = \sum_{i=1}^{n} (\lambda_i + \mu_i) e_i$.
+Donc
+$f(u + v) = \displaystyle\sum_{i=1}^{n} (\lambda_i + \mu_i) f_i = \sum_{i=1}^{n} \lambda_i f_i + \sum_{i=1}^{n} \mu_i f_i = f(u) + f(v)$.
+• On raisonne de même pour montrer que $f(\lambda u) = \lambda f(u)$ pour $\lambda \in \mathbb{K}$.
+L’application $f$ est donc bien linéaire.
+Unicité : Soient $f$ et $g$ deux applications linéaires de $E$ dans $F$ telles que $f(e_1) = f_1 = g(e_1), \dots, f(e_n) = f_n = g(e_n)$. Montrons que $f = g$, c’est-à-dire que $\forall u \in E,\ f(u) = g(u)$.
+Soit $u \in E$. Soient $\lambda_1, \dots, \lambda_n \in \mathbb{K}$ tels que $u = \lambda_1 e_1 + \cdots + \lambda_n e_n$. Par linéarité de $f$ on obtient
+$f(u) = \lambda_1 f(e_1) + \cdots + \lambda_n f(e_n) = \lambda_1 f_1 + \cdots + \lambda_n f_n$.
+De même on a $g(u) = \lambda_1 g(e_1) + \cdots + \lambda_n g(e_n) = \lambda_1 f_1 + \cdots + \lambda_n f_n$. Donc $f(u) = g(u)$. Ce qui est vrai pour tout $u \in E$.
+Injectivité : $\Rightarrow$ Supposons que $f$ est injective. Montrons que la famille $(f_1, \dots, f_n)$ est libre. Soient $\lambda_1, \dots, \lambda_n \in \mathbb{K}$ tels que $\lambda_1 f_1 + \cdots + \lambda_n f_n = 0_F$. On veut montrer que les $\lambda_i$ sont nuls. On pose $x = \displaystyle\sum_{i=1}^{n} \lambda_i e_i$. On a $f(x) = \displaystyle\sum_{i=1}^{n} \lambda_i f(e_i) = \displaystyle\sum_{i=1}^{n} \lambda_i f_i = 0_F$. On en déduit que $x \in \operatorname{Ker}(f) = \{0_E\}$ ($f$ est supposée injective). Donc $x = 0_E$ et $x = \lambda_1 e_1 + \cdots + \lambda_n e_n = 0_E$. La famille $(e_1, \dots, e_n)$ étant une base et donc libre on en déduit que $\lambda_1 = \cdots = \lambda_n = 0$.
+$\Leftarrow$ Rapidement : on suppose que la famille $(f_1, \dots, f_n)$ est libre. Soit $x = \displaystyle\sum_{i=1}^{n} \lambda_i e_i$ avec $\lambda_i \in \mathbb{K}$ pour tout $i$ tel que $f(x) = 0$. On en déduit que $f(x) = \displaystyle\sum_{i=1}^{n} \lambda_i f_i = 0$ et donc que tous les $\lambda_i$ sont nuls car $(f_1, \dots, f_n)$ est libre. De là $x = \displaystyle\sum_{i=1}^{n} \lambda_i e_i = 0$.
+`);
+const AP={},CO={};
+const addAp=s=>s.split(/^@/m).slice(1).forEach(b=>{const[h,c]=b.split('¦').map(x=>x.trim()),m=h.match(/^(\w+)\s+([\s\S]*)$/);AP[m[1]]={s:m[2],c}});
+addAp(String.raw`
+@2d3 Soient $z = 2 + 3i$ et $z' = 1 - 2i$. Rappeler les règles de l’addition et de la multiplication dans $\mathbb{C}$, puis calculer $z + z'$, $zz'$ et $-z$.¦$z + z' = 3 + i$ ; $zz' = (2 \times 1 - 3 \times (-2)) + i(2 \times (-2) + 3 \times 1) = 8 - i$ ; $-z = -2 - 3i$.
+@2d13 Donner le conjugué de $z = 3 - 4i$, puis calculer $z\overline{z}$.¦$\overline{z} = 3 + 4i$ et $z\overline{z} = 3^2 + 4^2 = 25$.
+@2d17 Soit $z = 3 - 4i$. Rappeler la définition du module, puis calculer $|z|$.¦$|z| = \sqrt{3^2 + (-4)^2} = \sqrt{25} = 5$.
+@2d23 Parmi $z_1 = \dfrac{3 + 4i}{5}$ et $z_2 = \dfrac{1 + i}{2}$, lesquels appartiennent à $\mathbb{U}$ ?¦$|z_1| = \dfrac{\sqrt{9 + 16}}{5} = 1$ donc $z_1 \in \mathbb{U}$ ; $|z_2| = \dfrac{\sqrt{2}}{2} \neq 1$ donc $z_2 \notin \mathbb{U}$.
+@2d26 Écrire sous forme algébrique $e^{i\pi/3}$, $e^{i\pi}$ et $e^{-i\pi/2}$.¦$e^{i\pi/3} = \cos\dfrac{\pi}{3} + i\sin\dfrac{\pi}{3} = \dfrac{1}{2} + i\dfrac{\sqrt{3}}{2}$ ; $e^{i\pi} = -1$ ; $e^{-i\pi/2} = -i$.
+@2d31 Rappeler la définition d’un argument, puis déterminer un argument de $z = 1 + i\sqrt{3}$.¦$|z| = 2$ et $\dfrac{z}{|z|} = \dfrac{1}{2} + i\dfrac{\sqrt{3}}{2} = e^{i\pi/3}$ donc $\arg(z) = \dfrac{\pi}{3}\ [2\pi]$.
+@2d32 Mettre $z = -1 + i$ sous forme exponentielle.¦$|z| = \sqrt{2}$ et $z = \sqrt{2}\left(-\dfrac{\sqrt{2}}{2} + i\dfrac{\sqrt{2}}{2}\right) = \sqrt{2}\,e^{3i\pi/4}$.
+@2d39 Rappeler ce qu’est une racine cubique de $u = 8$, puis les déterminer toutes.¦On résout $z^3 = 8$ : les racines cubiques de $8$ sont $2$, $2j$ et $2j^2$, c’est-à-dire $2$, $-1 + i\sqrt{3}$ et $-1 - i\sqrt{3}$.
+@2p6 Calculer l’inverse de $z = 3 - 4i$ sous forme algébrique.¦$\dfrac{1}{z} = \dfrac{3 + 4i}{3^2 + 4^2} = \dfrac{3}{25} + \dfrac{4}{25}i$.
+@2p8 Factoriser $z^2 + 9$ dans $\mathbb{C}$.¦$z^2 + 9 = z^2 - (3i)^2 = (z - 3i)(z + 3i)$.
+@2p12 Soient $A(1 + 2i)$ et $B(3 - i)$. Donner l’affixe du vecteur $\overrightarrow{AB}$ et celle du milieu de $[AB]$.¦$z_B - z_A = (3 - i) - (1 + 2i) = 2 - 3i$ ; le milieu a pour affixe $\dfrac{z_A + z_B}{2} = \dfrac{4 + i}{2} = 2 + \dfrac{1}{2}i$.
+@2p15 Pour $z_1 = 1 + 2i$ et $z_2 = 3 - i$, vérifier que $\overline{z_1 z_2} = \overline{z_1}\,\overline{z_2}$.¦$z_1 z_2 = 5 + 5i$ donc $\overline{z_1 z_2} = 5 - 5i$ ; $\overline{z_1}\,\overline{z_2} = (1 - 2i)(3 + i) = 5 - 5i$.
+@2p19 Calculer $|(4 + 3i)(12 - 5i)|$ sans développer le produit.¦$|(4 + 3i)(12 - 5i)| = |4 + 3i| \times |12 - 5i| = 5 \times 13 = 65$.
+@2p21 Pour $z = 3 + 4i$ et $z' = 5 - 12i$, calculer $|z + z'|$ et $|z| + |z'|$, puis vérifier l’inégalité triangulaire.¦$z + z' = 8 - 8i$ donc $|z + z'| = 8\sqrt{2} \approx 11{,}3$ ; $|z| + |z'| = 5 + 13 = 18$. On a bien $8\sqrt{2} \leqslant 18$.
+@2p41 Déterminer les racines quatrièmes de l’unité.¦$z^4 = 1 \Leftrightarrow z \in \{e^{2ik\pi/4},\ k = 0, 1, 2, 3\} = \{1, i, -1, -i\}$.
+@2p43 Soit $\omega = e^{2i\pi/5}$. Calculer $1 + \omega + \omega^2 + \omega^3 + \omega^4$.¦$\omega \neq 1$ et $\omega^5 = 1$ donc $1 + \omega + \omega^2 + \omega^3 + \omega^4 = \dfrac{1 - \omega^5}{1 - \omega} = 0$.
+@2p45 Résoudre dans $\mathbb{C}$ l’équation $z^2 - 2z + 5 = 0$.¦$\Delta = 4 - 20 = -16 = (4i)^2$ donc $\delta = 4i$ et $z = \dfrac{2 \pm 4i}{2} = 1 \pm 2i$.
+`);
+addAp(String.raw`
+@3d1 Donner les coordonnées du vecteur $\overrightarrow{AB}$ puis la distance $AB$ pour $A(4 ; -1)$ et $B(0 ; 3)$.¦$\overrightarrow{AB}(0 - 4 ; 3 - (-1)) = (-4 ; 4)$ et $AB = \sqrt{16 + 16} = 4\sqrt{2}$.
+@3d5 Les vecteurs $\vec{u}(2 ; -3)$ et $\vec{v}(-4 ; 6)$ sont-ils colinéaires ?¦$\vec{v} = -2\vec{u}$ donc ils sont colinéaires. De façon équivalente $\det(\vec{u}, \vec{v}) = 2 \times 6 - (-4) \times (-3) = 12 - 12 = 0$.
+@3d6 Calculer $\langle \vec{u} ; \vec{v} \rangle$ pour $\vec{u}(3 ; 4)$ et $\vec{v}(-4 ; 3)$. Que peut-on dire de ces vecteurs ?¦$\langle \vec{u} ; \vec{v} \rangle = 3 \times (-4) + 4 \times 3 = 0$ donc $\vec{u}$ et $\vec{v}$ sont orthogonaux.
+@3d9 Donner les coordonnées polaires du point $M(-1 ; 1)$.¦$r = \sqrt{(-1)^2 + 1^2} = \sqrt{2}$, $\cos\theta = -\dfrac{1}{\sqrt{2}}$ et $\sin\theta = \dfrac{1}{\sqrt{2}}$ donc $\theta = \dfrac{3\pi}{4}\ [2\pi]$.
+@3d16 Calculer $\det(\vec{u}, \vec{v})$ pour $\vec{u}(2 ; 1)$ et $\vec{v}(1 ; 3)$, puis en déduire l’aire du parallélogramme construit sur $\vec{u}$ et $\vec{v}$.¦$\det(\vec{u}, \vec{v}) = 2 \times 3 - 1 \times 1 = 5$ donc l’aire vaut $|5| = 5$.
+@3d20 Soit $\vec{u}(1 ; 2)$. Donner deux vecteurs normaux à $\vec{u}$, puis une équation cartésienne de la droite passant par $A(1 ; 1)$ et de vecteur directeur $\vec{u}$.¦$\vec{n}(2 ; -1)$ et $\vec{n}'(-2 ; 1)$ sont normaux à $\vec{u}$ (car $\langle \vec{u} ; \vec{n} \rangle = 2 - 2 = 0$). La droite a une équation de la forme $2x - y + c = 0$ avec $2 - 1 + c = 0$, soit $c = -1$ : $2x - y - 1 = 0$.
+@3d25 Déterminer une équation cartésienne de la médiatrice du segment $[AB]$ avec $A(1 ; 2)$ et $B(-1 ; 4)$.¦$M(x ; y)$ est sur la médiatrice si et seulement si $AM^2 = BM^2$, soit $(x - 1)^2 + (y - 2)^2 = (x + 1)^2 + (y - 4)^2$, d’où $-2x - 4y + 5 = 2x - 8y + 17$, c’est-à-dire $-x + y - 3 = 0$.
+@3d35 Déterminer le centre et le rayon du cercle d’équation $x^2 + y^2 + 2x - 6y + 6 = 0$.¦$x^2 + y^2 + 2x - 6y + 6 = (x + 1)^2 - 1 + (y - 3)^2 - 9 + 6 = (x + 1)^2 + (y - 3)^2 - 4$ donc l’équation s’écrit $(x + 1)^2 + (y - 3)^2 = 4 = 2^2$ : centre $\Omega(-1 ; 3)$ et rayon $2$.
+@3d47 Calculer l’angle entre $\vec{u}(1 ; 1 ; 0)$ et $\vec{v}(0 ; 1 ; 1)$.¦$\langle \vec{u} ; \vec{v} \rangle = 1$ et $\|\vec{u}\| = \|\vec{v}\| = \sqrt{2}$ donc $\cos(\vec{u} ; \vec{v}) = \dfrac{1}{2}$ et $(\vec{u} ; \vec{v}) = \dfrac{\pi}{3}$.
+@3d50 Calculer $\vec{u} \wedge \vec{v}$ pour $\vec{u}(1 ; 2 ; 3)$ et $\vec{v}(0 ; 1 ; 4)$.¦$\vec{u} \wedge \vec{v} = (2 \times 4 - 3 \times 1 ;\ 3 \times 0 - 1 \times 4 ;\ 1 \times 1 - 2 \times 0) = (5 ; -4 ; 1)$.
+@3d54 Calculer le volume du parallélépipède construit sur $\vec{u}(1 ; 0 ; 0)$, $\vec{v}(1 ; 2 ; 0)$ et $\vec{w}(1 ; 1 ; 3)$.¦$\det(\vec{u}, \vec{v}, \vec{w}) = \langle \vec{u} \wedge \vec{v} ; \vec{w} \rangle$ avec $\vec{u} \wedge \vec{v} = (0 ; 0 ; 2)$ donc $\det(\vec{u}, \vec{v}, \vec{w}) = 2 \times 3 = 6$ et $\mathcal{V} = 6$.
+@3d61 Donner une représentation paramétrique de la droite $(AB)$ avec $A(1 ; 0 ; 2)$ et $B(3 ; 4 ; 1)$.¦$\overrightarrow{AB}(2 ; 4 ; -1)$ est un vecteur directeur donc $M(x ; y ; z) \in (AB) \Leftrightarrow \exists t \in \R,\ (x ; y ; z) = (1 + 2t ;\ 4t ;\ 2 - t)$.
+@3d70 Déterminer le centre et le rayon de la sphère d’équation $x^2 + y^2 + z^2 - 2x + 4y + 2z - 9 = 0$.¦$(x - 1)^2 + (y + 2)^2 + (z + 1)^2 = 9 + 1 + 4 + 1 = 15$ : centre $\Omega(1 ; -2 ; -1)$ et rayon $\sqrt{15}$.
+@3d73 Donner les coordonnées cartésiennes du point de coordonnées sphériques $(r ; \theta ; \varphi) = \left(2 ; \dfrac{\pi}{2} ; \dfrac{\pi}{3}\right)$.¦$x = 2\cos\dfrac{\pi}{3}\sin\dfrac{\pi}{2} = 1$, $y = 2\sin\dfrac{\pi}{3}\sin\dfrac{\pi}{2} = \sqrt{3}$, $z = 2\cos\dfrac{\pi}{2} = 0$.
+@3d74 Donner les coordonnées cylindriques du point $M(1 ; 1 ; 5)$.¦$r = \sqrt{1^2 + 1^2} = \sqrt{2}$ et $\cos\theta = \sin\theta = \dfrac{1}{\sqrt{2}}$ donc $\theta = \dfrac{\pi}{4}$ ; $z = 5$ : $(r ; \theta ; z) = \left(\sqrt{2} ; \dfrac{\pi}{4} ; 5\right)$.
+@3p32 Soient $A(1 ; 1)$, $B(3 ; 0)$ et $C(3 ; 3)$. Déterminer le point $D$ tel que $ABCD$ soit un parallélogramme, puis son aire.¦$\overrightarrow{AB} = \overrightarrow{DC}$ donne $D = A + C - B = (1 ; 4)$. Alors $\overrightarrow{AB}(2 ; -1)$, $\overrightarrow{AD}(0 ; 3)$ et $\mathcal{A} = |\det(\overrightarrow{AB}, \overrightarrow{AD})| = |2 \times 3 - 0 \times (-1)| = 6$.
+@3p58 Déterminer une équation cartésienne du plan passant par $A(1 ; 2 ; 3)$ et de vecteur normal $\vec{n}(3 ; 2 ; 1)$.¦$M(x ; y ; z)$ appartient au plan si et seulement si $\langle \overrightarrow{AM} ; \vec{n} \rangle = 0$, soit $3(x - 1) + 2(y - 2) + (z - 3) = 0$, c’est-à-dire $3x + 2y + z - 10 = 0$.
+@3p63 Déterminer l’intersection des plans $\mathcal{P}_1 : x + y + z = 1$ et $\mathcal{P}_2 : 2x - y + z = 2$.¦Les vecteurs normaux $\vec{n}_1(1 ; 1 ; 1)$ et $\vec{n}_2(2 ; -1 ; 1)$ ne sont pas colinéaires et $\vec{n}_1 \wedge \vec{n}_2 = (2 ; 1 ; -3)$. Les plans se coupent donc suivant une droite dirigée par $(2 ; 1 ; -3)$. Pour $z = 0$, $x + y = 1$ et $2x - y = 2$ donnent $x = 1$ et $y = 0$ : la droite passe par $(1 ; 0 ; 0)$.
+@3p67 Calculer la distance du point $M(2 ; 1 ; 3)$ à la droite $\mathcal{D}$ passant par $A(1 ; 1 ; 1)$ et de vecteur directeur $\vec{u}(1 ; 0 ; 1)$.¦$\overrightarrow{AM}(1 ; 0 ; 2)$ et $\overrightarrow{AM} \wedge \vec{u} = (0 ; 1 ; 0)$ donc $d(\mathcal{D}, M) = \dfrac{\|\overrightarrow{AM} \wedge \vec{u}\|}{\|\vec{u}\|} = \dfrac{1}{\sqrt{2}} = \dfrac{\sqrt{2}}{2}$.
+`);
+addAp(String.raw`
+@5d2 Soit $(u_n)$ définie pour tout $n \in \N$ par $u_n = 3 - n^2$. Rappeler ce qu’est une suite explicite, puis calculer $u_0$, $u_1$, $u_2$ et $u_{n+1}$.¦$u_0 = 3$, $u_1 = 2$, $u_2 = -1$ et $u_{n+1} = 3 - (n + 1)^2 = 2 - 2n - n^2$.
+@5d4 Soit $(a_n)$ définie par $a_0 = 7$ et $a_{n+1} = a_n - 2$. Donner $a_1$, $a_2$, $a_3$ puis $a_n$.¦$a_1 = 5$, $a_2 = 3$, $a_3 = 1$ ; c’est une suite arithmétique de raison $-2$ donc $a_n = 7 - 2n$.
+@5d6 Soit $c_n = 2n + 1$. Expliciter $S_n = \displaystyle\sum_{k=0}^{n} c_k$.¦$S_n = \displaystyle\sum_{k=0}^{n} (2k + 1) = 2 \times \dfrac{n(n+1)}{2} + (n + 1) = (n + 1)^2$.
+@5d11 Les suites $u_n = \cos(n)$ et $v_n = n^2$ sont-elles bornées ?¦$-1 \leqslant \cos(n) \leqslant 1$ donc $(u_n)$ est bornée. $(v_n)$ est minorée par $0$ mais n’est pas majorée (car $n^2 \to +\infty$), donc elle n’est pas bornée.
+@5d14 Étudier la monotonie de la suite $u_n = n^2 - 4n + 2$.¦$u_{n+1} - u_n = (n + 1)^2 - 4(n + 1) + 2 - (n^2 - 4n + 2) = 2n - 3$, qui est positif dès que $n \geqslant 2$ : la suite $(u_n)$ est croissante à partir du rang $2$.
+@5d23 Soit $u_n = \dfrac{2n + 1}{n + 2}$. En utilisant la définition de la limite, montrer que $\displaystyle\lim_{n \to +\infty} u_n = 2$, puis trouver un rang à partir duquel $1{,}999 \leqslant u_n \leqslant 2{,}001$.¦$|u_n - 2| = \left|\dfrac{2n + 1 - 2n - 4}{n + 2}\right| = \dfrac{3}{n + 2}$. Pour $\epsilon > 0$, $\dfrac{3}{n + 2} \leqslant \epsilon$ dès que $n \geqslant \dfrac{3}{\epsilon}$ : $N = \left\lceil \dfrac{3}{\epsilon} \right\rceil$ convient, donc $u_n \to 2$. Pour $\epsilon = 10^{-3}$ : $\dfrac{3}{n + 2} \leqslant 10^{-3} \Leftrightarrow n + 2 \geqslant 3000$, soit $n \geqslant 2998$.
+@5d26 Montrer avec la définition que $\displaystyle\lim_{n \to +\infty} n^2 = +\infty$, puis trouver un rang à partir duquel $n^2 \geqslant 10^6$.¦Soit $A > 0$. $n^2 \geqslant A \Leftrightarrow n \geqslant \sqrt{A}$ donc $N = \lceil \sqrt{A} \rceil$ convient. Pour $A = 10^6$ : $n \geqslant 1000$.
+@5d37 Une suite arithmétique vérifie $u_0 = 5$ et $u_{10} = 25$. Donner sa raison, $u_n$, puis $u_0 + u_1 + \cdots + u_{10}$.¦$u_{10} = u_0 + 10a$ donc $a = 2$ et $u_n = 5 + 2n$. $\displaystyle\sum_{k=0}^{10} u_k = 11 \times \dfrac{u_0 + u_{10}}{2} = 11 \times 15 = 165$.
+@5d39 Une suite géométrique vérifie $u_0 = 3$ et $u_3 = 24$. Donner sa raison puis $\displaystyle\sum_{k=0}^{3} u_k$.¦$u_3 = 3q^3 = 24$ donc $q^3 = 8$ et $q = 2$. $\displaystyle\sum_{k=0}^{3} u_k = 3 \times \dfrac{1 - 2^4}{1 - 2} = 3 \times 15 = 45$.
+@5d53 Montrer que $u_n = 1 - \dfrac{1}{n}$ et $v_n = 1 + \dfrac{1}{n}$ ($n \geqslant 1$) sont adjacentes. Quelle est leur limite commune ?¦$(u_n)$ est croissante, $(v_n)$ est décroissante, $u_n \leqslant v_n$ et $v_n - u_n = \dfrac{2}{n} \to 0$ : elles sont adjacentes et convergent vers $1$.
+@5d56 Montrer que $n = o(n^2)$ et que $\ln(n) = o(\sqrt{n})$.¦$\dfrac{n}{n^2} = \dfrac{1}{n} \to 0$ donc $n = o(n^2)$. Par croissances comparées, $\dfrac{\ln n}{\sqrt{n}} \to 0$ donc $\ln(n) = o(\sqrt{n})$.
+@5d59 Écrire $u_n = n^2 + 3n + \ln(n)$ sous la forme $u_n = n^2 + o(n^2)$, puis sous la forme $u_n = n^2 + 3n + o(n)$.¦$u_n - n^2 = 3n + \ln n$ et $\dfrac{3n + \ln n}{n^2} \to 0$ donc $u_n = n^2 + o(n^2)$. De plus $u_n - n^2 - 3n = \ln n = o(n)$ donc $u_n = n^2 + 3n + o(n)$.
+@5d62 Déterminer un équivalent simple de $u_n = n^2 + n$ puis de $v_n = \dfrac{3n^2 + \ln n}{n + 1}$, et en déduire leurs limites.¦$\dfrac{n^2 + n}{n^2} = 1 + \dfrac{1}{n} \to 1$ donc $u_n \sim n^2$ et $u_n \to +\infty$. Comme $\ln n = o(n^2)$, $3n^2 + \ln n \sim 3n^2$ ; de plus $n + 1 \sim n$ donc $v_n \sim \dfrac{3n^2}{n} = 3n$ et $v_n \to +\infty$.
+@5p16 Étudier la monotonie de $u_n = \dfrac{n}{n + 1}$ en introduisant $f(x) = \dfrac{x}{x + 1}$.¦$f'(x) = \dfrac{(x + 1) - x}{(x + 1)^2} = \dfrac{1}{(x + 1)^2} > 0$ sur $\R_+$ donc $f$ est strictement croissante sur $\R_+$ et la suite $(u_n)$ est strictement croissante.
+@5p25 Peut-on avoir $\displaystyle\lim_{n \to +\infty} u_n = 1$ et $\displaystyle\lim_{n \to +\infty} u_n = 2$ ? Que dire de la suite $((-1)^n)$ ?¦Non : par unicité de la limite, on aurait $1 = 2$. La suite $((-1)^n)$ prend la valeur $1$ aux termes pairs et $-1$ aux termes impairs : elle ne peut donc pas converger.
+@5p42 Déterminer $\displaystyle\lim_{n \to +\infty} \dfrac{\cos(n)}{\sqrt{n}}$.¦La suite $(\cos(n))$ est bornée (par $1$) et $\dfrac{1}{\sqrt{n}} \to 0$ donc le produit $\cos(n) \times \dfrac{1}{\sqrt{n}}$ tend vers $0$.
+@5p44 On a $\dfrac{1}{n^2} < \dfrac{1}{n}$ pour tout $n \geqslant 2$. Que peut-on dire des limites de ces deux suites ? L’inégalité reste-t-elle stricte à la limite ?¦Les deux suites tendent vers $0$ donc on obtient $0 \leqslant 0$ : l’inégalité n’est que large à la limite, pas stricte.
+@5p45 Déterminer $\displaystyle\lim_{n \to +\infty} \dfrac{(-1)^n + 2}{n}$.¦Pour tout $n \geqslant 1$, $1 \leqslant (-1)^n + 2 \leqslant 3$ donc $\dfrac{1}{n} \leqslant \dfrac{(-1)^n + 2}{n} \leqslant \dfrac{3}{n}$. Les deux bornes tendent vers $0$ donc, par le théorème des gendarmes, la limite vaut $0$.
+@5p54 Montrer que $u_n = \displaystyle\sum_{k=1}^{n} \dfrac{1}{k^2}$ et $v_n = u_n + \dfrac{2}{n + 1}$ sont adjacentes, puis encadrer leur limite à l’aide de $n = 3$.¦$u_{n+1} - u_n = \dfrac{1}{(n + 1)^2} > 0$ et $v_{n+1} - v_n = \dfrac{1}{(n + 1)^2} + \dfrac{2}{n + 2} - \dfrac{2}{n + 1} = \dfrac{-n}{(n + 1)^2 (n + 2)} < 0$. De plus $v_n - u_n = \dfrac{2}{n + 1} \to 0$ : elles sont adjacentes. Pour $n = 3$ : $u_3 = 1 + \dfrac{1}{4} + \dfrac{1}{9} = \dfrac{49}{36} \approx 1{,}361$ et $v_3 = u_3 + \dfrac{1}{2} \approx 1{,}861$ donc $1{,}361 \leqslant \ell \leqslant 1{,}861$.
+`);
+addAp(String.raw`
+@6d0 La famille $((1, 1, 1), (2, 1, 0), (1, 0, -1))$ de $\R^3$ est-elle libre ? génératrice ? est-ce une base ?¦$(1, 0, -1) = (2, 1, 0) - (1, 1, 1)$ donc la famille est liée : ce n’est pas une base. Elle n’est pas génératrice non plus : le vecteur $(1, 1, 0)$ n’est pas atteint, car le système $\lambda_1 + 2\lambda_2 + \lambda_3 = 1$, $\lambda_1 + \lambda_2 = 1$, $\lambda_1 - \lambda_3 = 0$ n’a pas de solution.
+@6d1 Dans $\R^2$, soient $F = \operatorname{Vect}((1, 0))$ et $G = \operatorname{Vect}((1, 1))$. Décomposer $u = (3, 2)$ sur $F \oplus G$, puis donner $p(u)$ et $s(u)$.¦$(3, 2) = (1, 0) + 2(1, 1)$ avec $v = (1, 0) \in F$ et $w = (2, 2) \in G$. Donc $p(u) = v = (1, 0)$ et $s(u) = v - w = (1, 0) - (2, 2) = (-1, -2)$.
+@6d5 $\R_3[X]$ est-il de dimension finie ? Et $\R[X]$ ?¦$\R_3[X]$ est engendré par la famille finie $(1, X, X^2, X^3)$ donc il est de dimension finie. $\R[X]$ ne l’est pas : une famille finie de polynômes a un degré maximal $d$ et n’engendre pas $X^{d+1}$.
+@6d16 Calculer le rang de la famille $(1, 1, 1), (2, 1, 0), (1, 0, -1)$ de $\R^3$.¦$(1, 0, -1) = (2, 1, 0) - (1, 1, 1)$ et $(1, 1, 1)$, $(2, 1, 0)$ ne sont pas colinéaires : l’espace engendré est de dimension $2$, donc le rang vaut $2$.
+@6d21 Montrer que $F = \{(x, y, z) \in \R^3 \mid 2x - 3y + z = 0\}$ est un hyperplan de $\R^3$.¦$z = -2x + 3y$ donc $F = \operatorname{Vect}((1, 0, -2), (0, 1, 3))$ ; ces deux vecteurs sont libres, donc $\dim F = 2 = 3 - 1$ : $F$ est un hyperplan de $\R^3$.
+@6d34 Soit $f : \R^3 \longrightarrow \R^3$ définie par $f(a, b, c) = (a + b + c,\ a + c,\ a - b + c)$. Déterminer une base de $\operatorname{Im}(f)$ et le rang de $f$.¦$f(e_1) = (1, 1, 1)$, $f(e_2) = (1, 0, -1)$, $f(e_3) = (1, 1, 1)$ donc $\operatorname{Im}(f) = \operatorname{Vect}((1, 1, 1), (1, 0, -1))$. Ces deux vecteurs sont libres : $((1, 1, 1), (1, 0, -1))$ est une base de $\operatorname{Im}(f)$ et $\operatorname{rg}(f) = 2$.
+@6d36 Soit $f : \R^3 \longrightarrow \R^2$ définie par $f(x_1, x_2, x_3) = (x_1 + x_2 - x_3,\ x_1 - 2x_2 + 3x_3)$. Écrire la matrice de $f$ dans les bases canoniques.¦$f(e_1) = (1, 1)$, $f(e_2) = (1, -2)$, $f(e_3) = (-1, 3)$ sont les colonnes de la matrice : $\begin{pmatrix} 1 & 1 & -1 \\ 1 & -2 & 3 \end{pmatrix}$.
+@6p9 Déterminer les coordonnées de $y = (4, 3)$ dans la base $\mathcal{B} = ((1, 1), (1, -1))$ de $\R^2$.¦On cherche $\lambda, \mu$ tels que $\lambda(1, 1) + \mu(1, -1) = (4, 3)$ : $\lambda + \mu = 4$ et $\lambda - \mu = 3$ donc $\lambda = \dfrac{7}{2}$ et $\mu = \dfrac{1}{2}$. Ces coordonnées sont uniques car $\mathcal{B}$ est une base.
+@6p14 Pour quelles valeurs de $t \in \R$ les vecteurs $v_1 = (1, 1, 4)$, $v_2 = (1, 3, t)$, $v_3 = (1, 1, t)$ forment-ils une base de $\R^3$ ?¦La famille a $3$ éléments dans $\R^3$ : il suffit qu’elle soit libre. $\lambda_1 v_1 + \lambda_2 v_2 + \lambda_3 v_3 = 0$ équivaut à $\lambda_2 = 0$, $\lambda_1 + \lambda_3 = 0$ et $(t - 4)\lambda_3 = 0$. Si $t \neq 4$, la seule solution est nulle : c’est une base. Si $t = 4$, $v_1 - v_3 = 0$ : la famille est liée. Réponse : $t \neq 4$.
+@6p17 Calculer le rang de la famille $(1, 2, 3), (3, -1, 2)$ de $\R^3$. Est-elle libre ?¦Les deux vecteurs ne sont pas colinéaires donc $\operatorname{rg} = 2 = p$ : la famille est libre.
+@6p18 Montrer que $\operatorname{Vect}((1, -1), (1, 0)) = \R^2$.¦La famille $((1, -1), (1, 0))$ est libre (vecteurs non colinéaires) donc $F = \operatorname{Vect}((1, -1), (1, 0))$ est de dimension $2 = \dim \R^2$. Comme $F \subset \R^2$, on a $F = \R^2$.
+@6p24 Dans $\R^4$, $F$ et $G$ sont deux sous-espaces de dimensions $3$ et $2$ avec $\dim(F \cap G) = 1$. Quelle est la dimension de $F + G$ ? Si $\dim F = \dim G = 3$, que dire de $\dim(F \cap G)$ ?¦$\dim(F + G) = 3 + 2 - 1 = 4$ donc $F + G = \R^4$. Si $\dim F = \dim G = 3$, alors $\dim(F \cap G) = 6 - \dim(F + G) \geqslant 6 - 4 = 2$.
+@6p27 Dans $\R^3$, soient $F = \{(x, y, z) \mid x + y + z = 0\}$ et $G = \operatorname{Vect}((1, 1, 1))$. Montrer que $\R^3 = F \oplus G$.¦$\dim F = 2$ et $\dim G = 1$ donc $\dim F + \dim G = 3 = \dim \R^3$. Si $(x, y, z) \in F \cap G$, alors $(x, y, z) = \lambda(1, 1, 1)$ et $3\lambda = 0$ donc $\lambda = 0$ : $F \cap G = \{0\}$. D’après le théorème 6.27, $F \oplus G = \R^3$.
+@6p28 Soit $f \in \mathcal{L}(\R^2, \R^3)$ telle que $f(1, 0) = (1, 2, 3)$ et $f(0, 1) = (0, 1, -1)$. Donner $f(x, y)$. Est-elle injective ?¦$f(x, y) = x f(1, 0) + y f(0, 1) = (x,\ 2x + y,\ 3x - y)$. Les vecteurs $(1, 2, 3)$ et $(0, 1, -1)$ sont libres donc $f$ est injective.
+@6p32 Montrer que $f : \R^3 \longrightarrow \R^3$, $f(a, b, c) = (a + b,\ a + c,\ b + c)$, est un isomorphisme.¦Si $(a, b, c) \in \operatorname{Ker}(f)$ alors $a + b = a + c = b + c = 0$ ; les deux premières égalités donnent $b = c$, puis $b + c = 0$ donne $b = c = 0$ et $a = 0$. Donc $\operatorname{Ker}(f) = \{0\}$ et $f$ est injective. C’est un endomorphisme de $\R^3$, de dimension finie, donc $f$ est bijective.
+@6p35 Soit $f(a, b, c) = (a + b + c,\ a + c,\ a - b + c)$. Sachant que $\operatorname{rg}(f) = 2$, déterminer $\dim \operatorname{Ker}(f)$ puis une base de $\operatorname{Ker}(f)$.¦Par le théorème du rang, $\dim \operatorname{Ker}(f) = 3 - 2 = 1$. $(a, b, c) \in \operatorname{Ker}(f)$ équivaut à $a + c = 0$ et $b = 0$, donc $\operatorname{Ker}(f) = \operatorname{Vect}((1, 0, -1))$.
+`);
+addAp(String.raw`
+@4d1 L’ensemble $E = \{(x, y) \in \R^2 \mid x + y = 1\}$ muni des lois usuelles de $\R^2$ est-il un espace vectoriel ?¦Non : le vecteur nul $(0, 0)$ n’appartient pas à $E$ (car $0 + 0 \neq 1$), donc $E$ n’a pas d’élément neutre. Ce n’est pas un espace vectoriel (ni un sous-espace vectoriel de $\R^2$).
+@4d9 Le vecteur $u = (4, 5)$ est-il combinaison linéaire de $v_1 = (1, 1)$ et $v_2 = (1, -1)$ ? Si oui, donner les coefficients.¦On cherche $\lambda, \mu$ tels que $\lambda + \mu = 4$ et $\lambda - \mu = 5$, soit $\lambda = \dfrac{9}{2}$ et $\mu = -\dfrac{1}{2}$. Donc $u = \dfrac{9}{2}v_1 - \dfrac{1}{2}v_2$.
+@4d11 Les ensembles $F = \{(x, y, z) \mid x + y + z = 0\}$ et $G = \{(x, y, z) \mid x + y + z = 1\}$ sont-ils des sous-espaces vectoriels de $\R^3$ ?¦$F$ contient $(0, 0, 0)$ et est stable par addition et multiplication par un scalaire (si $x + y + z = 0$ et $x' + y' + z' = 0$ alors $(x + \lambda x') + (y + \lambda y') + (z + \lambda z') = 0$) : c’est un sous-espace vectoriel. $G$ ne contient pas $(0, 0, 0)$ : ce n’en est pas un.
+@4d23 Dans $\R^2$, les sous-espaces $F = \operatorname{Vect}((1, 0))$ et $G = \operatorname{Vect}((0, 1))$ sont-ils supplémentaires ?¦$F \cap G = \{0\}$ (un vecteur $(a, 0)$ égal à $(0, b)$ est nul) et $F + G = \R^2$ car $(x, y) = x(1, 0) + y(0, 1)$. Donc $\R^2 = F \oplus G$.
+@4d29 La famille $((1, 2, 3), (2, 4, 6), (0, 1, 0))$ de $\R^3$ est-elle libre ?¦$(2, 4, 6) = 2(1, 2, 3)$ donc $2(1, 2, 3) - (2, 4, 6) + 0 \cdot (0, 1, 0) = 0$ est une relation de dépendance linéaire non triviale : la famille est liée.
+@4d35 La famille $((1, 1), (1, -1))$ est-elle génératrice de $\R^2$ ?¦Pour $(x, y) \in \R^2$, $(x, y) = \dfrac{x + y}{2}(1, 1) + \dfrac{x - y}{2}(1, -1)$ : tout vecteur est combinaison linéaire de ces deux vecteurs, donc la famille est génératrice.
+@4d37 Montrer que $((1, 0, 0), (1, 1, 0), (1, 1, 1))$ est une base de $\R^3$.¦Si $\lambda_1 (1, 0, 0) + \lambda_2 (1, 1, 0) + \lambda_3 (1, 1, 1) = 0$, la dernière coordonnée donne $\lambda_3 = 0$, puis $\lambda_2 = 0$, puis $\lambda_1 = 0$ : la famille est libre. Elle a $3 = \dim \R^3$ éléments, donc c’est une base.
+@4d41 L’application $f : \R^2 \longrightarrow \R^2$, $f(x, y) = (x + y,\ 2x)$ est-elle linéaire ? Et $g(x, y) = (x + 1,\ y)$ ?¦$f(\alpha(x, y) + \beta(x', y')) = (\alpha x + \beta x' + \alpha y + \beta y',\ 2\alpha x + 2\beta x') = \alpha f(x, y) + \beta f(x', y')$ : $f$ est linéaire. $g(0, 0) = (1, 0) \neq (0, 0)$ donc $g$ n’est pas linéaire.
+@4d48 Déterminer l’image de l’application linéaire $f(x, y) = (x,\ x + y,\ y)$.¦$f(x, y) = x(1, 1, 0) + y(0, 1, 1)$ donc $\operatorname{Im}(f) = \operatorname{Vect}((1, 1, 0), (0, 1, 1))$, un plan de $\R^3$.
+@4d51 Déterminer le noyau de l’application linéaire $f(x, y, z) = (x - y,\ y - z)$.¦$(x, y, z) \in \operatorname{Ker}(f) \Leftrightarrow x = y$ et $y = z$ donc $\operatorname{Ker}(f) = \{(t, t, t) \mid t \in \R\} = \operatorname{Vect}((1, 1, 1))$.
+@4d63 Montrer que $f(x, y, z) = (x,\ x + y,\ x + y + z)$ est un automorphisme de $\R^3$.¦$f$ est linéaire. Si $f(x, y, z) = 0$ alors $x = 0$, puis $y = 0$, puis $z = 0$ : $\operatorname{Ker}(f) = \{0\}$ donc $f$ est injective. En dimension finie, un endomorphisme injectif est bijectif : $f$ est un automorphisme de $\R^3$.
+@4p16 Montrer que $F \cap G$ est un sous-espace vectoriel de $\R^3$ pour $F = \{(x, y, z) \mid x + y + z = 0\}$ et $G = \{(x, y, z) \mid x = y\}$, puis en donner une base.¦$F$ et $G$ sont des sous-espaces vectoriels, donc $F \cap G$ aussi. $(x, y, z) \in F \cap G \Leftrightarrow x = y$ et $2x + z = 0$ donc $(x, y, z) = x(1, 1, -2)$ : $F \cap G = \operatorname{Vect}((1, 1, -2))$, de base $((1, 1, -2))$.
+@4p20 Soient $F = \operatorname{Vect}((1, 0, 1))$ et $G = \operatorname{Vect}((0, 1, 1))$. Donner une base de $F + G$ et sa dimension.¦$F + G = \operatorname{Vect}((1, 0, 1), (0, 1, 1))$ (le plus petit sous-espace contenant $F$ et $G$). Ces deux vecteurs sont libres : c’est un plan, de dimension $2$.
+@4p24 Dans $\R^2$, soient $F = \operatorname{Vect}((1, 0))$ et $G = \operatorname{Vect}((1, 1))$. Écrire $(5, 3)$ de façon unique comme somme d’un élément de $F$ et d’un élément de $G$.¦$(5, 3) = a(1, 0) + b(1, 1)$ donne $b = 3$ et $a + b = 5$ donc $a = 2$ : $(5, 3) = (2, 0) + (3, 3)$ avec $(2, 0) \in F$ et $(3, 3) \in G$. L’unicité vient de $F \cap G = \{0\}$.
+@4p26 Le vecteur $(3, 5, 7)$ appartient-il à $\operatorname{Vect}((1, 1, 1), (1, 2, 3))$ ?¦On cherche $\lambda, \mu$ tels que $\lambda + \mu = 3$, $\lambda + 2\mu = 5$ et $\lambda + 3\mu = 7$. Les deux premières équations donnent $\mu = 2$ et $\lambda = 1$, et la troisième est vérifiée ($1 + 6 = 7$) : oui, $(3, 5, 7) = (1, 1, 1) + 2(1, 2, 3)$.
+@4p49 Soit $f(x, y) = (x - y,\ 2x - 2y)$. Déterminer $\operatorname{Im}(f)$ et vérifier que c’est un sous-espace vectoriel.¦$f(x, y) = (x - y)(1, 2)$ donc $\operatorname{Im}(f) = \operatorname{Vect}((1, 2))$, qui est bien un sous-espace vectoriel de $\R^2$ (une droite).
+@4p54 Les applications linéaires $f(x, y) = (x + y,\ x - y)$ et $g(x, y) = (x + y,\ 2x + 2y)$ sont-elles injectives ?¦Pour $f$ : $x + y = 0$ et $x - y = 0$ donnent $x = y = 0$ donc $\operatorname{Ker}(f) = \{0\}$ et $f$ est injective. Pour $g$ : $g(1, -1) = (0, 0)$ donc $\operatorname{Ker}(g) \neq \{0\}$ et $g$ n’est pas injective.
+@4p56 Dans $\R^2$, soient $F = \operatorname{Vect}((1, 0))$ et $G = \operatorname{Vect}((1, 1))$. Expliciter la projection $p$ sur $F$ parallèlement à $G$, puis vérifier $\operatorname{Ker}(p) = G$ et $\operatorname{Im}(p) = F$.¦$(x, y) = (x - y)(1, 0) + y(1, 1)$ donc $p(x, y) = (x - y,\ 0)$. $p(x, y) = 0 \Leftrightarrow x = y \Leftrightarrow (x, y) \in \operatorname{Vect}((1, 1)) = G$, et $\operatorname{Im}(p) = \{(a, 0) \mid a \in \R\} = F$.
+@4p61 Soient $f(x, y) = (x + y,\ y)$ et $g(a, b) = (2a,\ a - b)$. Calculer $g \circ f$ et vérifier qu’elle est linéaire.¦$(g \circ f)(x, y) = g(x + y, y) = (2x + 2y,\ x + y - y) = (2x + 2y,\ x)$, qui est linéaire (composée de deux applications linéaires).
+@4p64 Montrer que $f(x, y) = (x + y,\ x - y)$ est bijective à l’aide de son noyau et de son image.¦$\operatorname{Ker}(f) = \{0\}$ (car $x + y = 0$ et $x - y = 0$ donnent $x = y = 0$) et $\operatorname{Im}(f) = \operatorname{Vect}((1, 1), (1, -1)) = \R^2$ car ces deux vecteurs sont libres, donc forment une base de $\R^2$. Ainsi $f$ est bijective.
+`);
+addAp(String.raw`
+@1dA Parmi « $2 + 2 = 5$ », « $x > 3$ » et « $7$ est un nombre premier », lesquelles sont des assertions ?¦« $2 + 2 = 5$ » est une assertion (fausse) et « $7$ est un nombre premier » est une assertion (vraie). « $x > 3$ » n’en est pas une tant que $x$ n’est pas précisé : sa valeur de vérité dépend de $x$.
+@1dQ Traduire en français et dire si c’est vrai : $\forall x \in \R,\ x^2 \geqslant 0$ ; $\exists x \in \R,\ x^2 = -1$ ; $\exists !\, x \in \R,\ 2x = 6$.¦Vrai : le carré d’un réel est positif. Faux : un carré réel est positif, il ne peut pas valoir $-1$. Vrai : $x = 3$ est l’unique solution.
+@1d5 Pour que $x^2 = 4$, la condition « $x = 2$ » est-elle nécessaire, suffisante, ou nécessaire et suffisante ?¦Elle est suffisante : $x = 2 \Longrightarrow x^2 = 4$. Elle n’est pas nécessaire : $x = -2$ vérifie aussi $x^2 = 4$.
+@1d9 Donner la réciproque de l’implication « si $x > 2$ alors $x^2 > 4$ » et dire si chacune est vraie.¦L’implication est vraie : si $x > 2$ alors $x^2 > 4$. Sa réciproque « si $x^2 > 4$ alors $x > 2$ » est fausse : $x = -3$ vérifie $x^2 = 9 > 4$ mais $-3 \leqslant 2$.
+@1d10 Résoudre $2x + 3 = 7$ en n’utilisant que des équivalences.¦$2x + 3 = 7 \Longleftrightarrow 2x = 4 \Longleftrightarrow x = 2$, donc $S = \{2\}$.
+@1d11 Résoudre dans $\R$ l’équation $x^2 - 3x + 2 = 0$ et donner l’ensemble des solutions.¦$\Delta = 9 - 8 = 1$ et $x = \dfrac{3 \pm 1}{2}$ donc l’ensemble des solutions est $S = \{1, 2\}$.
+@1d13 Décrire par compréhension l’ensemble $\{1, 4, 9, 16\}$, et par extension l’ensemble $\{x \in \mathbb{Z} \mid x^2 < 5\}$.¦$\{1, 4, 9, 16\} = \{n^2 \mid n \in \{1, 2, 3, 4\}\}$ et $\{x \in \mathbb{Z} \mid x^2 < 5\} = \{-2, -1, 0, 1, 2\}$.
+@1d16 Soient $A = \{1, 2, 3, 4\}$ et $B = \{3, 4, 5\}$. Déterminer $A \cap B$, $A \cup B$ et $A \setminus B$.¦$A \cap B = \{3, 4\}$, $A \cup B = \{1, 2, 3, 4, 5\}$ et $A \setminus B = \{1, 2\}$.
+@1d18 Écrire $E \times F$ pour $E = \{a, b\}$ et $F = \{1, 2, 3\}$. Combien a-t-il d’éléments ?¦$E \times F = \{(a, 1), (a, 2), (a, 3), (b, 1), (b, 2), (b, 3)\}$, soit $2 \times 3 = 6$ éléments.
+@1d20 La relation qui à $x \in \R$ associe les $y$ tels que $y^2 = x$ définit-elle une application de $\R$ dans $\R$ ?¦Non : $x = -1$ n’a aucun $y$ réel et $x = 4$ en a deux ($2$ et $-2$). Il n’y a donc pas, pour chaque $x$, un unique $y$.
+@1d21 Soit $f : \R \longrightarrow \R$, $x \mapsto x^2$. Donner l’image de $3$, les antécédents de $4$ et ceux de $-1$.¦$f(3) = 9$ ; les antécédents de $4$ sont $2$ et $-2$ ; $-1$ n’a aucun antécédent (un carré réel est positif).
+@1d23 Les applications $f(x) = (x + 1)^2$ et $g(x) = x^2 + 2x + 1$ de $\R$ dans $\R$ sont-elles égales ? Et $h(x) = x$ et $k(x) = \sqrt{x^2}$ ?¦$f = g$ car $(x + 1)^2 = x^2 + 2x + 1$ pour tout $x$. En revanche $h \neq k$ : $h(-1) = -1$ mais $k(-1) = \sqrt{1} = 1$.
+@1d25 Soit $f : \R \longrightarrow \R$, $f(x) = x^2$. Déterminer $f([-1, 2])$ et $f^{-1}([1, 4])$.¦$f([-1, 2]) = [0, 4]$ et $f^{-1}([1, 4]) = \{x \in \R \mid 1 \leqslant x^2 \leqslant 4\} = [-2, -1] \cup [1, 2]$.
+@1d26 L’application $f : \R \longrightarrow \R$, $x \mapsto x^2$ est-elle injective ? Et sa restriction à $\R_+$ ?¦Non sur $\R$ : $f(1) = f(-1) = 1$ avec $1 \neq -1$. Oui sur $\R_+$ : si $x, x' \geqslant 0$ et $x^2 = x'^2$ alors $x = x'$.
+@1d27 L’application $f : \R \longrightarrow \R$, $x \mapsto x^2$ est-elle surjective ? Et $g : \R \longrightarrow \R_+$, $x \mapsto x^2$ ?¦$f$ ne l’est pas : $-1$ n’a pas d’antécédent. $g$ est surjective : tout $y \geqslant 0$ s’écrit $y = (\sqrt{y})^2$.
+@1d31 Montrer que $f : \R \longrightarrow \R$, $x \mapsto 2x + 3$ est bijective.¦Pour $y \in \R$, $y = 2x + 3 \Longleftrightarrow x = \dfrac{y - 3}{2}$ : tout réel $y$ a un unique antécédent, donc $f$ est bijective.
+@1d32 Soient $f(x) = x + 1$ et $g(x) = x^2$. Calculer $g \circ f$ et $f \circ g$.¦$(g \circ f)(x) = (x + 1)^2$ et $(f \circ g)(x) = x^2 + 1$ : en général $g \circ f \neq f \circ g$.
+@1d34 Déterminer l’application réciproque de $f : \R \longrightarrow \R$, $x \mapsto 2x + 3$.¦$y = 2x + 3 \Longleftrightarrow x = \dfrac{y - 3}{2}$ donc $f^{-1}(y) = \dfrac{y - 3}{2}$. On vérifie : $f(f^{-1}(y)) = 2 \times \dfrac{y - 3}{2} + 3 = y$.
+@1d38 Calculer $\displaystyle\sum_{k=0}^{4} (2k + 1)$ et $\displaystyle\prod_{k=1}^{4} k$.¦$\displaystyle\sum_{k=0}^{4} (2k + 1) = 1 + 3 + 5 + 7 + 9 = 25$ et $\displaystyle\prod_{k=1}^{4} k = 1 \times 2 \times 3 \times 4 = 24$.
+@1d42 Calculer $5!$ puis simplifier $\dfrac{7!}{5!}$.¦$5! = 1 \times 2 \times 3 \times 4 \times 5 = 120$ et $\dfrac{7!}{5!} = 7 \times 6 = 42$.
+@1d44 Calculer $\dbinom{5}{2}$, $\dbinom{6}{0}$ et $\dbinom{4}{5}$.¦$\dbinom{5}{2} = \dfrac{5 \times 4}{2!} = 10$ ; $\dbinom{6}{0} = 1$ ; $\dbinom{4}{5} = 0$ car $5 > 4$.
+@1d50 Montrer que $\operatorname{ch}^2(x) - \operatorname{sh}^2(x) = 1$ pour tout $x \in \R$.¦$\operatorname{ch}^2(x) - \operatorname{sh}^2(x) = \dfrac{(e^x + e^{-x})^2 - (e^x - e^{-x})^2}{4} = \dfrac{4e^x e^{-x}}{4} = 1$.
+@1p41 Calculer $\displaystyle\sum_{k=1}^{100} k$ et $\displaystyle\sum_{k=0}^{5} 2^k$.¦$\displaystyle\sum_{k=1}^{100} k = \dfrac{100 \times 101}{2} = 5050$ et $\displaystyle\sum_{k=0}^{5} 2^k = \dfrac{1 - 2^6}{1 - 2} = 63$.
+@1p46 Calculer $\dbinom{6}{2}$ à l’aide de la relation de Pascal.¦$\dbinom{6}{2} = \dbinom{5}{2} + \dbinom{5}{1} = 10 + 5 = 15$.
+@1p48 Développer $(x + 2)^4$ avec la formule du binôme de Newton.¦$(x + 2)^4 = \displaystyle\sum_{k=0}^{4} \dbinom{4}{k} x^{4-k} 2^k = x^4 + 8x^3 + 24x^2 + 32x + 16$.
+`);
+addAp(String.raw`
+@2d1 Écrire $(2 + i)^2$ et $\dfrac{1}{1 - i}$ sous forme algébrique.¦$(2 + i)^2 = 4 + 4i + i^2 = 3 + 4i$ et $\dfrac{1}{1 - i} = \dfrac{1 + i}{(1 - i)(1 + i)} = \dfrac{1 + i}{2} = \dfrac{1}{2} + \dfrac{1}{2}i$.
+@2d2 Donner $\Re(z)$ et $\Im(z)$ pour $z = \dfrac{2 + i}{1 - 2i}$.¦$z = \dfrac{(2 + i)(1 + 2i)}{1 + 4} = \dfrac{5i}{5} = i$ donc $\Re(z) = 0$ et $\Im(z) = 1$.
+@2d11 Donner les coordonnées des points $A(1 + 2i)$ et $B(-3i)$ dans le repère $(O ; \vec{u}, \vec{v})$, puis l’affixe de $\overrightarrow{OA} + \overrightarrow{OB}$.¦$A(1 ; 2)$ et $B(0 ; -3)$ ; l’affixe de $\overrightarrow{OA} + \overrightarrow{OB}$ est $(1 + 2i) + (-3i) = 1 - i$.
+@2d24 Montrer que le point d’affixe $\dfrac{\sqrt{3}}{2} + \dfrac{1}{2}i$ est sur le cercle trigonométrique.¦Son module vaut $\sqrt{\dfrac{3}{4} + \dfrac{1}{4}} = 1$, donc il appartient au cercle de centre $O$ et de rayon $1$.
+@2d42 Calculer $j^3$ et $1 + j + j^2$ pour $j = e^{2i\pi/3}$.¦$j^3 = e^{2i\pi} = 1$ et $1 + j + j^2 = 0$ (somme des racines cubiques de l’unité).
+@2d50 Linéariser $\cos^2(\theta)$ puis calculer $\displaystyle\int_0^{\pi/2} \cos^2(x)\,dx$.¦$\cos^2\theta = \left(\dfrac{e^{i\theta} + e^{-i\theta}}{2}\right)^2 = \dfrac{e^{2i\theta} + 2 + e^{-2i\theta}}{4} = \dfrac{1 + \cos 2\theta}{2}$ donc $\displaystyle\int_0^{\pi/2} \cos^2 x\,dx = \left[\dfrac{x}{2} + \dfrac{\sin 2x}{4}\right]_0^{\pi/2} = \dfrac{\pi}{4}$.
+@2p4 Vérifier la commutativité de l’addition pour $z = 2 + 3i$ et $z' = -1 + 4i$.¦$z + z' = 1 + 7i$ et $z' + z = (-1 + 2) + (4 + 3)i = 1 + 7i$ : les deux résultats sont égaux.
+@2p25 Calculer $e^{i\pi/3} \times e^{i\pi/6}$ sous forme exponentielle puis algébrique.¦$e^{i\pi/3} e^{i\pi/6} = e^{i(\pi/3 + \pi/6)} = e^{i\pi/2} = i$.
+@2p27 Calculer $\left(e^{i\pi/6}\right)^{12}$ et $\left|e^{i\pi/6}\right|$.¦$\left(e^{i\pi/6}\right)^{12} = e^{2i\pi} = 1$ et $\left|e^{i\pi/6}\right| = 1$.
+@3d7 Les vecteurs $\vec{i}(1 ; 0)$ et $\vec{j}(1 ; 1)$ forment-ils une base orthonormée du plan ?¦$\langle \vec{i} ; \vec{j} \rangle = 1 \neq 0$ et $\|\vec{j}\| = \sqrt{2} \neq 1$ : la base n’est ni orthogonale ni orthonormée.
+@3d11 Calculer l’angle $\theta$ entre $\vec{u}(1 ; 0)$ et $\vec{v}(1 ; 1)$.¦$\langle \vec{u} ; \vec{v} \rangle = 1$, $\|\vec{u}\| = 1$, $\|\vec{v}\| = \sqrt{2}$ donc $\cos\theta = \dfrac{1}{\sqrt{2}}$ ; $\det(\vec{u}, \vec{v}) = 1 > 0$ donc $\sin\theta > 0$ et $\theta = \dfrac{\pi}{4}$.
+@3d15 La base $(\vec{i}(0 ; 1), \vec{j}(1 ; 0))$ du plan est-elle directe ?¦$\det(\vec{i}, \vec{j}) = 0 \times 0 - 1 \times 1 = -1 < 0$ : elle n’est pas directe.
+@3d18 Soit $\mathcal{D}$ la droite passant par $A(1 ; 2)$ et dirigée par $\vec{u}(2 ; -1)$. Le point $M(5 ; 0)$ est-il sur $\mathcal{D}$ ?¦$\overrightarrow{AM}(4 ; -2) = 2\vec{u}$ donc $M \in \mathcal{D}$ (avec $k = 2$).
+@3d19 Les droites de vecteurs directeurs $\vec{u}(1 ; 2)$ et $\vec{v}(-2 ; 1)$ sont-elles parallèles ? perpendiculaires ?¦$\det(\vec{u}, \vec{v}) = 1 \times 1 - (-2) \times 2 = 5 \neq 0$ donc elles ne sont pas parallèles ; $\langle \vec{u} ; \vec{v} \rangle = -2 + 2 = 0$ donc elles sont perpendiculaires.
+@3d33 Déterminer le barycentre $G$ de $(A, 1)$ et $(B, 3)$ avec $A(0 ; 0)$ et $B(4 ; 8)$.¦La somme des masses $4$ est non nulle. $x_G = \dfrac{1 \times 0 + 3 \times 4}{4} = 3$ et $y_G = \dfrac{1 \times 0 + 3 \times 8}{4} = 6$ : $G(3 ; 6)$.
+@3d42 Dans l’espace, donner les coordonnées de $\overrightarrow{AB}$ pour $A(1 ; 2 ; 3)$ et $B(0 ; 1 ; -2)$.¦$\overrightarrow{AB}(0 - 1 ;\ 1 - 2 ;\ -2 - 3) = (-1 ; -1 ; -5)$.
+@3d43 Les vecteurs $\vec{u}(1 ; 0 ; 1)$, $\vec{v}(0 ; 1 ; 1)$ et $\vec{w}(1 ; 1 ; 2)$ sont-ils coplanaires ?¦$\vec{u} + \vec{v} - \vec{w} = \vec{0}$ est une relation de liaison non triviale : ils sont liés, donc coplanaires.
+@3d44 Calculer $\langle \vec{u} ; \vec{v} \rangle$ pour $\vec{u}(1 ; 2 ; 3)$ et $\vec{v}(4 ; -1 ; 2)$.¦$\langle \vec{u} ; \vec{v} \rangle = 1 \times 4 + 2 \times (-1) + 3 \times 2 = 8$.
+@3d45 La base $((1 ; 0 ; 0), (0 ; 2 ; 0), (0 ; 0 ; 1))$ est-elle orthogonale ? orthonormée ?¦Les produits scalaires deux à deux sont nuls : elle est orthogonale. Le deuxième vecteur est de norme $2 \neq 1$ : elle n’est pas orthonormée.
+@3d46 Dans quel sens est orienté le plan $(Oxy)$ quand on le regarde depuis le point $B(0 ; 0 ; 1)$, extrémité du vecteur $\overrightarrow{OB} = \vec{k}$ ?¦En regardant le plan $(Oxy)$ depuis $B$, le sens direct est le sens trigonométrique : celui qui va de $\vec{i}$ vers $\vec{j}$.
+@3d49 La base $(\vec{i}(1 ; 0 ; 0), \vec{j}(0 ; 0 ; 1), \vec{k}(0 ; 1 ; 0))$ est-elle directe ?¦$\vec{i} \wedge \vec{j} = (0 ; -1 ; 0)$ donc $\det_{can}(\vec{i}, \vec{j}, \vec{k}) = \langle (0 ; -1 ; 0) ; (0 ; 1 ; 0) \rangle = -1 < 0$ : la base n’est pas directe.
+@3d56 Donner un système d’équations paramétriques du plan passant par $A(2 ; 2 ; 1)$ et dirigé par $\vec{u}(1 ; 2 ; -1)$ et $\vec{v}(2 ; 1 ; -1)$.¦$M(x ; y ; z) \in \mathcal{P} \Leftrightarrow \exists (t_1, t_2) \in \R^2,\ (x ; y ; z) = (2 + t_1 + 2t_2 ;\ 2 + 2t_1 + t_2 ;\ 1 - t_1 - t_2)$.
+@3d57 Déterminer un vecteur normal au plan passant par $A(1 ; 2 ; 3)$ et dirigé par $\vec{u}(1 ; 0 ; 0)$ et $\vec{v}(0 ; 1 ; 0)$.¦$\vec{n} = \vec{u} \wedge \vec{v} = (0 ; 0 ; 1)$ est orthogonal à $\vec{u}$ et $\vec{v}$ (non colinéaires) : c’est un vecteur normal, et le plan a pour équation $z = 3$.
+@3d62 Les droites de vecteurs directeurs $\vec{u}(1 ; 1 ; 0)$ et $\vec{v}(1 ; -1 ; 5)$ sont-elles orthogonales ? parallèles ?¦$\langle \vec{u} ; \vec{v} \rangle = 1 - 1 + 0 = 0$ : elles sont orthogonales. Elles ne sont pas parallèles car les vecteurs ne sont pas colinéaires.
+@3d64 Donner un système d’équations cartésiennes de la droite $(Oz)$.¦$(Oz)$ est l’intersection des deux plans non parallèles d’équations $x = 0$ et $y = 0$ : un système est $x = 0$ et $y = 0$.
+@3p69 Calculer la distance entre la droite $\mathcal{D}$ passant par $A(0 ; 0 ; 0)$ et dirigée par $\vec{u}(1 ; 0 ; 0)$ et la droite $\mathcal{D}'$ passant par $A'(0 ; 1 ; 1)$ et dirigée par $\vec{u}'(0 ; 1 ; 0)$.¦$\vec{u} \wedge \vec{u}' = (0 ; 0 ; 1) \neq \vec{0}$ (droites non parallèles) et $\overrightarrow{AA'}(0 ; 1 ; 1)$ donc $\langle \vec{u} \wedge \vec{u}' ; \overrightarrow{AA'} \rangle = 1$ et $d(\mathcal{D}, \mathcal{D}') = \dfrac{|1|}{\|(0 ; 0 ; 1)\|} = 1$.
+@5d1 Calculer le terme de rang $4$ et le terme général de l’application $u : \N \longrightarrow \R$, $u(n) = 2n + 1$.¦$u_4 = 2 \times 4 + 1 = 9$ ; le terme général est $u_n = 2n + 1$.
+@5d8 Pour $n \in \N^*$, montrer que l’équation $x^3 + nx = 1$ a une unique solution $\alpha_n \in [0, 1]$, ce qui définit une suite implicite.¦$f_n(x) = x^3 + nx - 1$ est continue et strictement croissante sur $[0, 1]$, avec $f_n(0) = -1 < 0$ et $f_n(1) = n > 0$ : elle s’annule exactement une fois (théorème des valeurs intermédiaires), ce qui définit $\alpha_n$.
+@5d10 Soient $u_n = n$ et $v_n = (-1)^n$. Écrire $u + v$, $3u$ et $uv$.¦$u + v = (n + (-1)^n)_{n \in \N}$, $3u = (3n)_{n \in \N}$ et $uv = (n(-1)^n)_{n \in \N}$.
+@4d8 Écrire la famille formée des vecteurs $e_1 = (1, 0)$, $e_2 = (0, 1)$ et $e_3 = (1, 1)$ de $\R^2$. Combien a-t-elle d’éléments ? Est-elle libre ?¦$(e_1, e_2, e_3)$ est un triplet de vecteurs de $\R^2$ : elle a $3$ éléments. Elle est liée car $e_3 = e_1 + e_2$ (une famille de $3$ vecteurs de $\R^2$ est toujours liée).
+@4d19 Soient $F = \operatorname{Vect}((1, 0, 0))$ et $G = \operatorname{Vect}((0, 1, 0))$ dans $\R^3$. Décrire $F + G$.¦$F + G = \{(a, b, 0) \mid a, b \in \R\}$ : c’est le plan d’équation $z = 0$.
+@4d22 Montrer que $F = \operatorname{Vect}((1, 1, 0))$ et $G = \operatorname{Vect}((0, 1, 1))$ sont en somme directe dans $\R^3$.¦Si $u \in F \cap G$, alors $u = \lambda(1, 1, 0) = \mu(0, 1, 1)$ : la première coordonnée donne $\lambda = 0$ et la dernière $\mu = 0$, donc $u = 0$ : $F \cap G = \{0\}$.
+@4d34 Dans $\R^3$, $\operatorname{Vect}((1, 2, 3))$ est-il une droite vectorielle ? $\operatorname{Vect}((1, 0, 0), (2, 0, 0))$ est-il un plan vectoriel ?¦Oui pour le premier ($u \neq 0$). Non pour le second : $(2, 0, 0) = 2(1, 0, 0)$, la famille est liée et on obtient seulement la droite $\operatorname{Vect}((1, 0, 0))$.
+@4d39 Donner la base canonique de $\R^3$ et décomposer $(5, -2, 7)$ sur cette base.¦$e_1 = (1, 0, 0)$, $e_2 = (0, 1, 0)$, $e_3 = (0, 0, 1)$ et $(5, -2, 7) = 5e_1 - 2e_2 + 7e_3$.
+@4d40 Donner les coordonnées de $P = 2 + 3X - X^2$ dans la base canonique de $\R_2[X]$.¦La base canonique est $(1, X, X^2)$ et $P = 2 \cdot 1 + 3 \cdot X + (-1) \cdot X^2$ : les coordonnées sont $(2, 3, -1)$.
+@4d59 Soient $f(x, y) = (x, y)$ et $g(x, y) = (y, 0)$ de $\R^2$ dans $\R^2$. Calculer $f + g$ et $3f$.¦$(f + g)(x, y) = f(x, y) + g(x, y) = (x + y,\ y)$ et $(3f)(x, y) = 3f(x, y) = (3x,\ 3y)$.
+@4p12 Le sous-ensemble $F = \{(x, y) \in \R^2 \mid x + y = 2\}$ peut-il être un sous-espace vectoriel de $\R^2$ ?¦Un sous-espace vectoriel contient toujours $0_E = (0, 0)$. Or $0 + 0 \neq 2$ donc $(0, 0) \notin F$ : $F$ n’est pas un sous-espace vectoriel.
+@4p38 Déterminer les coordonnées de $P = X^2 + X + 1$ dans la base $(1, X - 1, (X - 1)^2)$ de $\R_2[X]$.¦$X^2 + X + 1 = (X - 1)^2 + 3(X - 1) + 3$ car $(X - 1)^2 + 3(X - 1) + 3 = X^2 - 2X + 1 + 3X - 3 + 3$. Les coordonnées sont $(3, 3, 1)$, uniques car c’est une base.
+@4p52 Soit $f(x, y, z) = (x + y,\ y + z)$. Montrer que $\operatorname{Ker}(f)$ est un sous-espace vectoriel et le déterminer.¦$f(0, 0, 0) = 0$ donc $0 \in \operatorname{Ker}(f)$, et $\operatorname{Ker}(f)$ est stable par combinaison linéaire (linéarité de $f$). $(x, y, z) \in \operatorname{Ker}(f) \Leftrightarrow y = -x$ et $z = -y = x$ donc $\operatorname{Ker}(f) = \operatorname{Vect}((1, -1, 1))$.
+@4p60 Soient $f(x, y) = (x,\ 2y)$ et $g(x, y) = (y,\ x)$. Montrer que $f + g$ et $-2g$ sont linéaires.¦$(f + g)(x, y) = (x + y,\ x + 2y)$ et $(-2g)(x, y) = (-2y,\ -2x)$ ont des composantes linéaires en $(x, y)$ : ce sont des applications linéaires, ce qui illustre la stabilité de $\mathcal{L}(\R^2, \R^2)$.
+@4p65 Soit $f(x, y) = (x + y,\ x - y)$, bijective. Calculer $f^{-1}$ et vérifier qu’elle est linéaire.¦$f^{-1}(a, b) = \left(\dfrac{a + b}{2},\ \dfrac{a - b}{2}\right)$ dont les composantes sont linéaires en $(a, b)$ : $f^{-1}$ est un isomorphisme de $\R^2$ sur $\R^2$.
+`);
+// LOTS
+const K='demos-v1',$=id=>document.getElementById(id);
+let S,V='t',F='all',H={},MJ=0,Q='';
+try{S=JSON.parse(localStorage.getItem(K))}catch(e){}
+if(!S||typeof S.v!='object')S={v:{},day:-1,pick:[]};
+const save=()=>{try{localStorage.setItem(K,JSON.stringify(S))}catch(e){}};
+const today=()=>{const d=new Date();return Math.floor((d-d.getTimezoneOffset()*6e4)/864e5)};
+const esc=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;');
+const MC={};
+const mj=t=>{if(!MJ)return`<i>${esc(t)}</i>`;try{return MC[t]||(MC[t]=MathJax.tex2svg(t,{display:false}).outerHTML)}catch(e){return esc(t)}};
+const fm=s=>s.split(/(\$[^$]*\$)/).map((p,i)=>i%2?mj(p.slice(1,-1)):esc(p)).join('');
+const TK=/(?:\$[^$]*\$|[^\s$])+/g;
+const nw=a=>(a.match(TK)||[]).length;
+const ns=(a,k)=>{const w=a.match(TK)||[];let i=k;while(i<w.length){i++;if(/[.?!;:]$/.test(w[i-1]))break}return i};
+const cut=(a,k)=>{if(!k)return'';let n=0,m;const r=new RegExp(TK);while((m=r.exec(a)))if(++n==k)return a.slice(0,m.index+m[0].length);return a};
+const st=i=>S.v[i]==null?'à apprendre':today()-S.v[i]>=14?'à revoir':'validé';
+function pick(){const t=today();if(S.day===t&&S.pick.length)return;
+ const ids=D.map(x=>x.id);
+ let p=ids.filter(i=>S.v[i]!=null&&t-S.v[i]>=14).sort((a,b)=>S.v[a]-S.v[b]).slice(0,3);
+ const nv=ids.filter(i=>S.v[i]==null&&!p.includes(i)).sort(()=>Math.random()-.5).sort((a,b)=>(!AP[a])-(!AP[b]));
+ S.pick=p.concat(nv.slice(0,3-p.length));S.day=t;save()}
+const tag=x=>`<span class="bg">${x.t=='d'?'Définition':'Démonstration'}</span>`;
+function card(x){const k=H[x.id]||0,n=nw(x.a),ok=S.v[x.id]===today();
+ return `<div class="c">${tag(x)}<span class="mu">${x.ch}</span><p class="q">${AP[x.id]?'<b>a.</b> ':''}${fm(x.q)}</p>${AP[x.id]?`<p class="q"><b>b.</b> ${fm(AP[x.id].s)}</p>`:''}`+
+ (k?`<div class="ans">${fm(cut(x.a,k))}${k<n?' …':''}</div>${k>=n&&x.n?`<p class="wa">⚠ ${fm(x.n)}</p>`:''}<span class="mu">${k} / ${n} mots</span>`:'')+
+ (CO[x.id]&&AP[x.id]?`<p class="mu">Corrigé de l’application (b)</p><div class="ans">${fm(AP[x.id].c)}</div>`:'')+
+ (ok?'<p class="ok">✓ Validé aujourd’hui, retour dans 14 jours</p>':'')+
+ `<div class="bs"><button data-a="w" data-i="${x.id}">Mot suivant</button><button data-a="s" data-i="${x.id}">Phrase suivante</button><button data-a="all" data-i="${x.id}">Voir la correction</button>${k?`<button data-a="h" data-i="${x.id}">Masquer</button>`:''}${ok?'':`<button class="v" data-a="ok" data-i="${x.id}">Validé</button>`}</div></div>`}
+const tod=()=>{pick();const l=S.pick.map(i=>D.find(x=>x.id==i)).filter(Boolean);
+ return l.length?`<p class="mu">Écris chaque réponse sur ta feuille, puis compare.</p>`+l.map(card).join(''):'<div class="c">Rien à réviser aujourd’hui. Reviens demain.</div>'};
+const lst=()=>{let h=`<div class="bs">${[['all','Tout'],['d','Définitions'],['p','Démonstrations']].map(([k,l])=>`<button data-a="f" data-i="${k}" class="${F==k?'on':''}">${l}</button>`).join('')}</div>`;
+ const g={};D.filter(x=>F=='all'||x.t==F).forEach(x=>(g[x.ch]=g[x.ch]||[]).push(x));
+ for(const c in g)h+=`<h2>${c}</h2>`+g[c].map(x=>`<details class="c"><summary>${tag(x)}<span class="mu">${st(x.id)}</span><br>${fm(x.q)}</summary><div class="ans">${fm(x.a)}</div>${x.n?`<p class="wa">⚠ ${fm(x.n)}</p>`:''}</details>`).join('');
+ return h};
+const prg=()=>{const t=today(),v=D.filter(x=>S.v[x.id]!=null).length,d=D.filter(x=>S.v[x.id]!=null&&t-S.v[x.id]>=14).length;
+ return `<div class="c"><p><b>${v}</b> validés sur ${D.length}${d?`, dont ${d} à revoir`:''}.</p></div><div class="c"><p>Ta progression est enregistrée dans ce navigateur. Exporte-la pour la sauvegarder ou la déplacer vers un autre appareil.</p><div class="bs"><button data-a="x">Exporter</button><button data-a="m">Importer</button></div><textarea id="io" rows="5" placeholder="Colle ici une sauvegarde à importer, ou clique sur Exporter."></textarea><p id="msg" class="mu"></p></div>`};
+function render(){document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('on',b.dataset.i==V));$('app').className='';$('app').innerHTML=V=='t'?tod():V=='l'?lst2():prg()}
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+ const a=b.dataset.a,i=b.dataset.i,x=D.find(y=>y.id==i),k=H[i]||0;
+ if(a=='t')V=i;else if(a=='f')F=i;
+ else if(a=='w'&&x)H[i]=Math.min(nw(x.a),k+1);
+ else if(a=='s'&&x)H[i]=ns(x.a,k);
+ else if(a=='all'&&x){H[i]=nw(x.a);CO[i]=1}
+ else if(a=='h'){H[i]=0;CO[i]=0}
+ else if(a=='ok'){S.v[i]=today();save()}
+ else if(a=='x'){const t=$('io');t.value=JSON.stringify(S);t.select();try{navigator.clipboard.writeText(t.value)}catch(_){}$('msg').textContent='Sauvegarde copiée. Colle-la dans une note pour la conserver.';return}
+ else if(a=='m'){try{const o=JSON.parse($('io').value);if(!o||typeof o.v!='object')throw 0;S=o;save()}catch(_){$('msg').textContent='Texte invalide : colle une sauvegarde exportée depuis cette page.';return}}
+ render()});
+window.MathJax={tex:{macros:{R:'\\mathbb{R}',C:'\\mathbb{C}',N:'\\mathbb{N}'}},svg:{fontCache:'none'},startup:{typeset:false,ready(){MathJax.startup.defaultReady();document.head.appendChild(MathJax.svgStylesheet());MJ=1;render()}}};
+setTimeout(()=>{if(!MJ)render()},4000);
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-svg.js" async></script>
+</body></html>
